@@ -4,7 +4,7 @@
  const here=new URL("./vendor/ocr/",document.currentScript.src), asset=n=>new URL(n,here).href;
  const [open,panel,video,capture,close,native,cameraStatus,findings,confirmModel]=["camera-open","camera-panel","camera-preview","camera-capture","camera-stop","camera-native","camera-status","phone-findings","phone-confirm"].map($);
  if(!confirmModel)return;
- let stream,cameraEpoch=0,analyzeEpoch=0,worker=null,model="",confirmed="",engine;
+ let stream,cameraEpoch=0,analyzeEpoch=0,worker=null,model="",confirmed="",category="",engine;
  const note=s=>cameraStatus.textContent=L(s), result=s=>findings.textContent=L(s);
  const names=/\b(?:iPhone\s+(?:SE\s*\([23](?:nd|rd)\s+generation\)|1[1-7](?:\s+(?:Pro\s+Max|Pro|Plus|mini|Air)|e)?|X[RS]?(?:\s+Max)?|[678](?:\s+Plus)?)|(?:Samsung\s+)?Galaxy\s+(?:S\s*2[0-6](?:\s*(?:Ultra|Plus|FE)|\+)?|A\s*[0-9]{2}(?:\s*5G)?|Z\s+(?:Fold|Flip)\s*[2-7])|(?:Xiaomi\s+)?Redmi\s+(?:Note\s+1[0-5](?:\s+(?:Pro\s*\+|Pro|S))?(?:\s+5G)?|1[0-5](?:[AC])?(?:\s+5G)?)|(?:Google\s+)?Pixel\s+(?:[6-9]|10)(?:\s+(?:Pro\s+XL|Pro\s+Fold|Pro))?)(?=$|[^a-z0-9])/gi;
  const skus=Object.freeze({A2846:"iPhone 15",A3089:"iPhone 15",A3092:"iPhone 15",A3090:"iPhone 15","SM-S921B":"Samsung Galaxy S24","SM-S928B":"Samsung Galaxy S24 Ultra"});
@@ -26,6 +26,19 @@
   }
   return out.size===1?[...out.values()][0]:{kind:out.size?"conflict":"unclear"};
  }
+ const categories={
+  charger:/\b(?:USB[- ]?C charger|wall charger|AC power adapter|charging cable|cargador USB|carregador USB)\b/i,
+  eyewear:/\b(?:sunglasses|oculos de sol|gafas de sol|prescription glasses)\b/i,
+  wallet:/\b(?:leather wallet|card holder|monedero|porta[- ]moedas)\b/i,
+  clothing:/\b(?:T[- ]shirt|cotton hoodie|denim jeans|fleece jacket|camiseta|sweatshirt)\b/i,
+  bags:/\b(?:travel backpack|carry[- ]on luggage|maleta de viaje|mala de viagem)\b/i
+ };
+ function labelCategory(raw,score){
+  if(typeof raw!=="string"||!Number.isFinite(score)||score<78)return "";
+  const t=raw.slice(0,3200).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const hits=Object.entries(categories).filter(([,pattern])=>pattern.test(t));
+  return hits.length===1?hits[0][0]:"";
+ }
  function stop(){
   cameraEpoch++;stream?.getTracks().forEach(t=>t.stop());stream=null;
   video.srcObject=null;panel.hidden=true;capture.disabled=true;open.disabled=false;
@@ -34,7 +47,7 @@
   const w=worker;worker=null;if(w)void w.terminate().catch(()=>{});
  }
  function reset(){
-  analyzeEpoch++;stop();stopOcr();model="";confirmed="";confirmModel.hidden=true;result("");note("");
+  analyzeEpoch++;stop();stopOcr();model="";confirmed="";category="";confirmModel.hidden=true;confirmModel.textContent=L("Use confirmed model tag");result("");note("");
  }
  function sendFile(blob){
   const photo=$("photo"), ext={"image/png":"png","image/webp":"webp","image/jpeg":"jpg"}[blob.type];
@@ -88,7 +101,7 @@
   return engine;
  }
  async function analyze(file,image){
-  const epoch=++analyzeEpoch;stopOcr();model="";confirmModel.hidden=true;
+  const epoch=++analyzeEpoch;stopOcr();model="";category="";confirmModel.hidden=true;confirmModel.textContent=L("Use confirmed model tag");
   const cameraOrigin=/^tendkeep-camera-\d+\./.test(file.name),fallback=()=>{
    const b=$("suggest");if(epoch===analyzeEpoch&&cameraOrigin&&b&&!b.disabled)b.click();
   };
@@ -118,6 +131,10 @@
     model=o.label;
     findings.textContent=L(o.kind==="sku"?"Visible model code suggests:":"Visible label suggests:")+" "+model+". "+L("Confirm the exact model before saving.");
     confirmModel.hidden=false;
+   }else if(o.kind!=="conflict"&&(category=labelCategory(data.text,data.confidence))){
+    result("The visible text suggests an item category. Check it before saving.");
+    confirmModel.textContent=L("Use suggested item category");
+    confirmModel.hidden=false;
    }else{
     result(o.kind==="conflict"?"Several model names were visible. Confirm manually.":"No reliable exact model. Try a clear photo of the model-name screen or type it manually.");
     fallback();
@@ -128,10 +145,15 @@
  }
  confirmModel.onclick=()=>{
   const tags=$("tags");
+  if(category){
+   const ok=window.tendSuggestCategory?.(category);
+   result(ok?"Category added. Review the record and save it.":"Your existing category was kept.");
+   category="";confirmModel.hidden=true;return;
+  }
   if(!model||tags.disabled)return;
   const value=[tags.value.trim(),model].filter(Boolean).join(", ");
   if(value.length>160){result("Not enough room in Search details. Remove a tag or enter the model manually.");return;}
-  tags.value=value;confirmed=model;model="";confirmModel.hidden=true;result("Model tag added. Review the record and save it.");
+  tags.value=value;window.tendSuggestCategory?.("phone");confirmed=model;model="";confirmModel.hidden=true;result("Model tag added. Review the record and save it.");
  };
  window.tendCamera=Object.freeze({reset,analyze,classify,confirmedModel:()=>confirmed});
 })();

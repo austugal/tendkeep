@@ -36,11 +36,41 @@ Storage or checkout location|Lugar de almacenaje o recogida|Local de armazenamen
 Responsible team|Equipo responsable|Equipa responsável
 Next action|Siguiente paso|Próximo passo
 Follow-up due|Fecha y hora de seguimiento|Data e hora de seguimento
+Queue report|Informe de la cola|Relatório da fila
+TendKeep queue report|Informe de la cola de TendKeep|Relatório da fila TendKeep
+The report covers this filtered view. It excludes photos, searchable descriptions and customer details.|El informe se limita a esta vista filtrada. Excluye fotos, descripciones de búsqueda y datos de clientes.|O relatório abrange apenas esta vista filtrada. Não inclui fotografias, descrições de pesquisa nem dados de clientes.
+Download format|Formato de descarga|Formato de transferência
+Download report|Descargar informe|Descarregar relatório
+Close report|Cerrar informe|Fechar relatório
+shown|mostrados|visíveis
+active|activos|ativos
+overdue|vencidos|em atraso
+The report could not be downloaded.|No se pudo descargar el informe.|Não foi possível descarregar o relatório.
+Item category|Categoría del objeto|Categoria do objeto
+Not specified|Sin especificar|Não especificada
+All item categories|Todas las categorías|Todas as categorias
+Phones|Teléfonos|Telemóveis
+Clothing|Ropa|Vestuário
+Wallets and purses|Carteras y monederos|Carteiras e porta-moedas
+Identity documents|Documentos de identidad|Documentos de identificação
+Chargers and cables|Cargadores y cables|Carregadores e cabos
+Glasses and sunglasses|Gafas y gafas de sol|Óculos e óculos de sol
+Keys|Llaves|Chaves
+Bags and luggage|Bolsos y equipaje|Malas e bagagem
+Other electronics|Otros dispositivos electrónicos|Outros dispositivos eletrónicos
+Other items|Otros objetos|Outros objetos
+Restricted identity document|Documento de identidad restringido|Documento de identificação restrito
+Follow the approved identity-document procedure.|Sigue el procedimiento aprobado para documentos de identidad.|Segue o procedimento aprovado para documentos de identificação.
+For identification documents, log only where it is stored and who handles it. No photo, name, or document number.|Para documentos de identidad, registra solo dónde se guardan y quién los gestiona. No incluyas foto, nombre ni número de documento.|Para documentos de identificação, regista apenas onde estão guardados e quem os trata. Sem fotografia, nome ou número de documento.
 Use camera|Usar cámara|Usar a câmara
 Take photo with device camera|Hacer foto con la cámara del dispositivo|Tirar fotografia com a câmara do dispositivo
 Camera preview|Vista previa de la cámara|Pré-visualização da câmara
 Capture photo|Hacer foto|Tirar fotografia
 Close camera|Cerrar cámara|Fechar a câmara
+The visible text suggests an item category. Check it before saving.|El texto visible sugiere una categoría. Revísala antes de guardar.|O texto visível sugere uma categoria de objeto. Confirma-a antes de guardar.
+Use suggested item category|Usar categoría sugerida|Usar categoria sugerida
+Category added. Review the record and save it.|Categoría añadida. Revisa y guarda el registro.|Categoria adicionada. Revê e guarda o registo.
+Your existing category was kept.|Se ha mantenido tu categoría actual.|Foi mantida a categoria que já tinhas escolhido.
 Use confirmed model tag|Usar el modelo confirmado|Usar o modelo confirmado
 Aim at the printed model name or number. Keep serial numbers, IMEI and customer details out of the frame.|Apunta al nombre o número de modelo impreso. Deja fuera los números de serie, el IMEI y los datos de clientes.|Aponta ao nome ou número de modelo impresso. Deixa fora os números de série, o IMEI e os dados de clientes.
 Open shared queue|Abrir cola compartida|Abrir fila partilhada

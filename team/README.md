@@ -8,6 +8,28 @@ Existing local and sample records are never copied. A local operator can
 explicitly stage text for review; adding the record still requires an authorised
 sign-in and a separate save.
 
+### Categories and restricted identity documents
+
+Shared records support optional category filters and category-aware search:
+phone, clothing, wallet, ID document, charger, eyewear (sunglasses or glasses),
+keys, bags, electronics and other. Existing records keep an empty category;
+the migration adds a column without altering titles or dates.
+
+When an operator picks ID document, the shared record uses a generic title and
+a fixed handling action. It keeps only physical storage location, staff
+assignment and required system routing/status fields. Custom text, notes and
+due dates are discarded server-side, even if a separate client submits them.
+Use a locker or bin reference, never a document number or a person's name.
+An ID record cannot be relabelled as unrestricted. This does not retroactively
+remove any data that was previously shared or copied.
+
+Explicit local draft staging uses the same-tab sessionStorage key
+`tendkeep.team-draft` with `{workflow, location, summary, next_action?, category?}`.
+Workflow values are `Lost property`, `Maintenance` and `Loan`. Category values
+are `phone`, `clothing`, `wallet`, `id`, `charger`, `eyewear`, `keys`, `bags`,
+`electronics`, `other` or empty. Omit summary and next action for `id`; the
+board ignores both for that category. Staging never saves automatically.
+
 Every account belongs to an administrator-provisioned team. People on the same
 team can view and update records under that team's policy; the system records
 the creator, optional assigned staff member and dated revisions. Other teams
@@ -28,6 +50,19 @@ supported. No dependency or service is required to send media from the team
 queue, and there is no media field. Short free-text fields cannot automatically
 detect every sensitive detail; operator training and approved access remain
 necessary.
+
+### Filtered shared reports
+
+Choose the status or category filters and search first, then download CSV,
+Excel (.xlsx), XML, PDF, Word (.docx) or JSON, or use the browser print view.
+Exports recheck the signed-in team's current rows before producing a file.
+They contain workflow, category, status and due date only, not free-text
+descriptions, locations, account names, case IDs, raw OCR or images. The screen
+shows in-scope, overdue and due-today counts (due uses the operator's local
+calendar date); closed cases are not counted as due. When the team has over
+500 records, filter and report scope is limited to the latest 500 records
+available on the board. Downloaded files are not tracked or deleted by the
+server; distribute and delete them per approved policy.
 
 ## Test locally
 

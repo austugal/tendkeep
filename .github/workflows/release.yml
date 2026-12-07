@@ -26,12 +26,14 @@ jobs:
           DR_URL=http://127.0.0.1:8760/ FR_TEST_ASSETS=/tmp/next-shift-test FR_TEST_PHOTO=/tmp/next-shift-test/coffee.png python test_smoke.py
           DR_URL=http://127.0.0.1:8760/ python test_pwa.py
           DR_URL=http://127.0.0.1:8760/ python camera-tests/browser.py
+      - name: Verify CSV, Excel, XML, PDF, Word and JSON reports
+        run: python report-tests/test_formats.py
       - name: Verify the private team queue on two browser sessions
         run: TEAM_BROWSER=default python team/test_team.py
       - name: Stage static release
         run: |
           mkdir -p dist
-          cp index.html app.js camera.js locale.js sectors.js style.css tendkeep-overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
+          cp index.html app.js camera.js reports.js locale.js sectors.js style.css tendkeep-overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
           cp -r vendor dist/
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

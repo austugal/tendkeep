@@ -40,11 +40,39 @@ with sync_playwright() as pw:
             assert p.locator("#tags").input_value()==""
             p.locator("#phone-confirm").click()
             assert p.locator("#tags").input_value()==model
+            assert p.locator("#category").input_value()=="phone"
             for key,val in {"title":"Found smartphone","location":"Cabinet B04","team":"Reception","action":"Verify claim"}.items():
                 p.locator("#"+key).fill(val)
             p.get_by_role("button",name="Save confirmed record").click()
             p.locator("#search").fill(model)
             assert p.locator("#results .row").count()==1
+        p.locator("#photo").set_input_files(fixture(p,"USB-C Charger"))
+        p.get_by_role("button",name="Use suggested item category").click()
+        assert p.locator("#category").input_value()=="charger"
+        for key,val in {"title":"Black adapter","location":"Cabinet","team":"Desk","action":"Verify claim"}.items():
+            p.locator("#"+key).fill(val)
+        p.get_by_role("button",name="Save confirmed record").click()
+        p.locator("#category-filter").select_option("charger")
+        assert p.locator("#results .row").count()==1
+        assert p.get_by_text("Black adapter",exact=True).is_visible()
+        p.get_by_role("button",name="Queue report",exact=True).click()
+        assert "1 shown" in p.locator("#report-scope").inner_text()
+        with p.expect_download() as downloaded:
+            p.get_by_role("button",name="Download report",exact=True).click()
+        report=downloaded.value.path().read_text(encoding="utf-8-sig")
+        assert "Chargers and cables" in report and "Black adapter" not in report and "Phones" not in report
+        p.locator("#title").fill("SHOULD NOT BE SAVED")
+        p.locator("#tags").fill("SHOULD NOT BE SAVED")
+        p.locator("#category").select_option("id")
+        assert p.locator("#photo-fields").is_hidden()
+        assert p.locator("#title").is_disabled() and p.locator("#action").is_disabled()
+        for key,val in {"location":"Restricted box","team":"Desk"}.items():
+            p.locator("#"+key).fill(val)
+        p.get_by_role("button",name="Save confirmed record").click()
+        p.locator("#category-filter").select_option("id")
+        assert p.get_by_text("Restricted identity document",exact=True).is_visible()
+        assert "SHOULD NOT BE SAVED" not in p.locator("#results").inner_text()
+        p.locator("#category-filter").select_option("all")
         p.locator("#photo").set_input_files(fixture(p,"Unmarked phone — no model label"))
         p.get_by_text("No reliable exact model.",exact=False).wait_for(timeout=42000)
         assert p.locator("#phone-confirm").is_hidden()

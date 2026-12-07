@@ -13,6 +13,14 @@
 
 The public GitHub Pages app does not host shared records or accounts. See the [private HTTPS rollout](team/README.md) for deployment, access setup and the 90-day limit. This release has no audio recognition, no automatic Google Lens upload and no exact visual identification promise for an unmarked item. Staff can use [Google Lens separately](https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DAndroid&hl=en) for operator-approved non-sensitive photos.
 
+## Beyond phones
+Use the category filter for phones, clothing, wallets, identity documents, chargers, eyewear, keys, bags and electronics. Choose **Other items** for something outside the list and describe it in your own words. A supported visible label can suggest a category; unmarked or ambiguous items still need staff judgement. Identity documents open restricted entry: no photo, identifying description, model tag or free-text follow-up.
+
+For label-free matching, [Transformers.js](https://github.com/huggingface/transformers.js) can rank visual matches against a vetted reference catalogue. That's a separate capability: no reference catalogue is bundled and visual similarity is not proof of an exact model.
+
+## Queue reporting
+Choose **Queue report** to download the filtered view as CSV, Excel (.xlsx), XML, PDF, Word (.docx) or JSON. Reports contain category, status and follow-up timing rather than photos, raw OCR, customer details or free-text descriptions. The existing handover export and backup are separate. Remove downloaded copies in line with workplace retention policy.
+
 ## Real situations
 - **Hotel lost and found:** find a charger by the description a customer gives, see its cabinet bin, and record a verified return.
 - **Housekeeping and engineering:** report a damaged hinge, give the next shift the exact location and responsible team, then record how it was resolved.

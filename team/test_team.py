@@ -79,6 +79,7 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(code,201,result)
         rec=result["record"]; route="records/"+rec["id"]
         self.assertEqual(rec["owner"],"desk")
+        self.assertEqual(rec["category"],"")
         self.assertEqual(self.api(route)[0],401)
         self.assertEqual(self.api(route,**other)[0],404)
         self.assertEqual(self.api(route,**desk)[1]["record"]["title"],"USB-C charger")
@@ -122,6 +123,54 @@ class TeamTests(unittest.TestCase):
             request.urlopen(self.origin+"/team/server.py")
         self.assertEqual(found.exception.code,404)
 
+    def test_categories_and_id_minimization(self):
+        desk=self.sign("desk")
+        code, invalid, _=self.api("records","POST",{**SAMPLES,"category":"unsupported"},**desk)
+        self.assertEqual(code,422,invalid)
+        code, data, _=self.api("records","POST",{**SAMPLES,"category":"id","title":"Synthetic Sensitive Name",
+                                               "next_action":"Synthetic sensitive document number"},**desk)
+        self.assertEqual(code,201,data)
+        rec=data["record"]; route="records/"+rec["id"]
+        self.assertEqual(rec["category"],"id")
+        self.assertEqual(rec["title"],"Restricted identity document")
+        self.assertEqual(rec["next_action"],"Follow the restricted-item procedure.")
+        self.assertEqual(rec["due"],"")
+        self.assertEqual(self.api(route,"PATCH",{"revision":1,"category":"wallet"},**desk)[0],422)
+        revised=self.api(route,"PATCH",{"revision":1,"title":"Do not retain this","next_action":"Do not retain",
+                                        "due":"2027-01-03","location":"Restricted cupboard"},**desk)
+        self.assertEqual(revised[0],200,revised)
+        self.assertEqual(revised[1]["record"]["title"],"Restricted identity document")
+        self.assertEqual(revised[1]["record"]["next_action"],"Follow the restricted-item procedure.")
+        self.assertEqual(revised[1]["record"]["due"],"")
+        with db_connect(self.db) as con:
+            row=dict(con.execute("SELECT * FROM records WHERE id=?",(rec["id"],)).fetchone())
+            self.assertNotIn("Sensitive",repr(row))
+            self.assertNotIn("Do not retain",repr(row))
+            # Keep tests independent in one temporary database.
+            with con:
+                con.execute("DELETE FROM audit WHERE record_id=?",(rec["id"],))
+                con.execute("DELETE FROM records WHERE id=?",(rec["id"],))
+        self.assertEqual(self.api("logout","POST",**desk)[0],200)
+
+    def test_category_migration_preserves_existing_rows(self):
+        with tempfile.TemporaryDirectory() as work:
+            path=Path(work)/"old.sqlite"
+            init_db(path);add_user(path,"old-user","old-team",PASSWORD)
+            with db_connect(path) as con, con:
+                con.execute("ALTER TABLE records DROP COLUMN category")
+                self.assertNotIn("category", [entry["name"] for entry in con.execute("PRAGMA table_info(records)")])
+                mark=clock_iso()
+                con.execute("""INSERT INTO records (id,team,workflow,title,location,next_action,due,owner,
+                    assignee,state,revision,updated_at,updated_by,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                            ("oldtend", "old-team", "Loan", "Old kit", "Old shelf", "",
+                             "", "old-user", None, "Out", 1, mark, "old-user", mark))
+            init_db(path);init_db(path)
+            with db_connect(path) as con:
+                row=con.execute("SELECT * FROM records WHERE id='oldtend'").fetchone()
+                self.assertEqual(row["category"],"")
+                self.assertEqual(row["title"],"Old kit")
+                self.assertEqual(row["created_at"],mark)
+
     @unittest.skipUnless(os.environ.get("TEAM_BROWSER"), "Set TEAM_BROWSER to a Playwright Chromium path or 'default'.")
     def test_two_browsers_and_outsider(self):
         from playwright.sync_api import sync_playwright
@@ -143,6 +192,12 @@ class TeamTests(unittest.TestCase):
             self.assertTrue(anon.locator("#login").is_visible())
             self.assertFalse(anon.locator("#board").is_visible())
             _,outside=open_session("outsider")
+            front.locator('#record-form [name=category]').select_option("id")
+            self.assertTrue(front.locator('#record-form [name=title]').is_disabled())
+            self.assertTrue(front.locator('#record-form [name=next_action]').is_disabled())
+            self.assertTrue(front.locator('#record-form [name=due]').is_disabled())
+            front.locator('#record-form [name=category]').select_option("charger")
+            self.assertFalse(front.locator('#record-form [name=title]').is_disabled())
             front.locator('#record-form [name=title]').fill("Braided adapter, two-browser test")
             front.locator('#record-form [name=location]').fill("Test cabinet")
             front.locator('#record-form [name=assignee]').select_option("evening")
@@ -152,8 +207,41 @@ class TeamTests(unittest.TestCase):
             self.assertEqual(front.evaluate("document.documentElement.scrollWidth"),390)
             eve.locator("#refresh").click()
             eve.locator("#filter").select_option("mine")
-            eve.locator("#search").fill("braided")
+            eve.locator("#search").fill("charging cable")
             eve.get_by_text("Braided adapter, two-browser test",exact=True).wait_for()
+            eve.locator("#category-filter").select_option("clothing")
+            self.assertEqual(eve.get_by_text("Braided adapter, two-browser test",exact=True).count(),0)
+            eve.locator("#category-filter").select_option("charger")
+            eve.get_by_text("Braided adapter, two-browser test",exact=True).wait_for()
+            self.assertEqual(eve.locator("#report-total").inner_text(),"1")
+            eve.evaluate("""() => {window.print=()=>{
+              window.__tendReportPrint={visible:!document.querySelector('#print-report').hidden,
+                text:document.querySelector('#print-report').textContent};
+              window.dispatchEvent(new Event('afterprint'));
+            }}""")
+            eve.locator("#report-print").click()
+            eve.wait_for_function("() => !!window.__tendReportPrint")
+            preview=eve.evaluate("() => window.__tendReportPrint")
+            self.assertTrue(preview["visible"])
+            self.assertIn("Charger",preview["text"])
+            self.assertNotIn("Braided adapter",preview["text"])
+            self.assertNotIn("Test cabinet",preview["text"])
+            self.assertTrue(eve.locator("#print-report").is_hidden())
+            if (Path(__file__).resolve().parents[1]/"reports.js").is_file():
+                for format_ in ("csv","xlsx","xml","pdf","docx","json"):
+                    eve.locator("#report-format").select_option(format_)
+                    with eve.expect_download() as downloaded:
+                        eve.locator("#report-download").click()
+                    result=downloaded.value; raw=Path(result.path()).read_bytes()
+                    self.assertTrue(result.suggested_filename.endswith("."+format_))
+                    self.assertGreater(len(raw),20)
+                    if format_ in ("csv","xml","json"):
+                        self.assertIn(b"Charger",raw)
+                        self.assertNotIn(b"Braided adapter",raw)
+                        self.assertNotIn(b"Test cabinet",raw)
+                    print("Verified team download:",format_)
+            else:
+                print("Shared formatter not staged: six download assertions skipped.")
             context=browser.new_context()
             context.grant_permissions(["clipboard-read", "clipboard-write"])
             # Pull the opaque ID through the authorised browser session, not through a signed-out link.
@@ -191,9 +279,10 @@ class TeamTests(unittest.TestCase):
             front.get_by_text("Braided adapter, two-browser test",exact=True).wait_for()
             # Staging from the same origin updates only the draft form, not the shared queue.
             front.evaluate("""sessionStorage.setItem('tendkeep.team-draft',JSON.stringify(
-                {summary:'Staged test',location:'Bench',workflow:'Loan',next_action:'Review first'}))""")
+                {summary:'Staged test',location:'Bench',workflow:'Loan',next_action:'Review first',category:'eyewear'}))""")
             front.reload();front.locator("#draft-notice").wait_for()
             self.assertEqual(front.locator('#record-form [name=title]').input_value(),"Staged test")
+            self.assertEqual(front.locator('#record-form [name=category]').input_value(),"eyewear")
             self.assertEqual(front.get_by_text("Staged test",exact=True).count(),0)
             self.assertEqual(len([c for c in front_ctx.cookies() if c["httpOnly"] and c["secure"]]),1)
             front.locator("#signout").click();front.locator("#login").wait_for()

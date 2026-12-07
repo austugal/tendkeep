@@ -39,7 +39,10 @@ EDGES = {
     "Out": {"Exception", "Returned"},
     "Exception": {"Out", "Returned"},
 }
-EDITABLE = {"title", "location", "next_action", "due", "assignee", "state"}
+CATEGORIES = {"", "phone", "clothing", "wallet", "id", "charger", "eyewear", "keys", "bags", "electronics", "other"}
+ID_TITLE = "Restricted identity document"
+ID_ACTION = "Follow the restricted-item procedure."
+EDITABLE = {"title", "location", "next_action", "due", "assignee", "state", "category"}
 DUMMY_SALT = secrets.token_bytes(16)
 
 
@@ -142,7 +145,8 @@ def init_db(path):
           location TEXT NOT NULL, next_action TEXT NOT NULL, due TEXT NOT NULL,
           owner TEXT NOT NULL REFERENCES users(username), assignee TEXT REFERENCES users(username),
           state TEXT NOT NULL, revision INTEGER NOT NULL CHECK(revision>0), updated_at TEXT NOT NULL,
-          updated_by TEXT NOT NULL REFERENCES users(username), created_at TEXT NOT NULL
+          updated_by TEXT NOT NULL REFERENCES users(username), created_at TEXT NOT NULL,
+          category TEXT NOT NULL DEFAULT ''
         );
         CREATE INDEX IF NOT EXISTS records_team_updated ON records(team, updated_at DESC);
         CREATE TABLE IF NOT EXISTS audit (
@@ -159,6 +163,8 @@ def init_db(path):
                 con.execute("""UPDATE records SET created_at=COALESCE(
                     (SELECT MIN(a.at) FROM audit a WHERE a.record_id=records.id AND a.event='create'),
                     '1970-01-01T00:00:00+00:00')""")
+            if "category" not in fields:
+                con.execute("ALTER TABLE records ADD COLUMN category TEXT NOT NULL DEFAULT ''")
             con.execute("CREATE INDEX IF NOT EXISTS records_expiry ON records(created_at)")
 
 
@@ -269,6 +275,12 @@ def date_field(value):
     return value
 
 
+def category_field(value):
+    if not isinstance(value, str) or value not in CATEGORIES:
+        raise APIError(422, "Choose a supported category.")
+    return value
+
+
 def assignee(con, team, val):
     val = linesafe(val, "assignee", 40)
     if val and not con.execute("SELECT 1 FROM users WHERE team=? AND username=? AND enabled=1", (team, val)).fetchone():
@@ -296,18 +308,21 @@ def create_record(con, user, data, env):
     if not isinstance(workflow, str) or workflow not in FLOW:
         raise APIError(422, "Choose a supported workflow.")
     record_id = uuid.uuid4().hex
+    category = category_field(data.get("category", ""))
+    title = ID_TITLE if category == "id" else linesafe(data.get("title"), "title", 120, True)
+    action = ID_ACTION if category == "id" else linesafe(data.get("next_action", ""), "next_action", 180)
     with con:
         con.execute("BEGIN IMMEDIATE")
         if session(con, env) != user:
             raise APIError(401, "Please sign in.")
         timestamp = now_iso()
         con.execute("""INSERT INTO records (id, team, workflow, title, location, next_action, due, owner,
-                    assignee, state, revision, updated_at, updated_by, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
-            record_id, user["team"], workflow, linesafe(data.get("title"), "title", 120, True),
+                    assignee, state, revision, updated_at, updated_by, created_at, category) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+            record_id, user["team"], workflow, title,
             linesafe(data.get("location"), "location", 80, True),
-            linesafe(data.get("next_action", ""), "next_action", 180), date_field(data.get("due", "")),
+            action, "" if category == "id" else date_field(data.get("due", "")),
             user["username"], assignee(con, user["team"], data.get("assignee", "")), FLOW[workflow][0], 1,
-            timestamp, user["username"], timestamp))
+            timestamp, user["username"], timestamp, category))
         record = con.execute("SELECT * FROM records WHERE id=?", (record_id,)).fetchone()
         audit(con, user, record, "create")
     return visible(record)
@@ -331,10 +346,21 @@ def update_record(con, user, record_id, data, env):
         if row["state"] in CLOSED:
             raise APIError(422, "This record is closed.")
         vals = dict(row)
-        for field, limit in (("title", 120), ("location", 80), ("next_action", 180)):
-            if field in data:
-                vals[field] = linesafe(data[field], field, limit, field != "next_action")
-        if "due" in data:
+        category = category_field(data.get("category", row["category"]))
+        if row["category"] == "id" and category != "id":
+            raise APIError(422, "Restricted identity records stay in the restricted category.")
+        vals["category"] = category
+        if "location" in data:
+            vals["location"] = linesafe(data["location"], "location", 80, True)
+        if category == "id":
+            vals["title"], vals["next_action"] = ID_TITLE, ID_ACTION
+        else:
+            for field, limit in (("title", 120), ("next_action", 180)):
+                if field in data:
+                    vals[field] = linesafe(data[field], field, limit, field != "next_action")
+        if category == "id":
+            vals["due"] = ""
+        elif "due" in data:
             vals["due"] = date_field(data["due"])
         if "assignee" in data:
             vals["assignee"] = assignee(con, user["team"], data["assignee"])
@@ -350,7 +376,7 @@ def update_record(con, user, record_id, data, env):
             return visible(row)
         vals.update(updated_at=now_iso(), updated_by=user["username"], previous=expected)
         updated = con.execute("""UPDATE records SET title=:title,location=:location,next_action=:next_action,
-             due=:due,assignee=:assignee,state=:state,revision=revision+1,updated_at=:updated_at,
+             due=:due,assignee=:assignee,state=:state,category=:category,revision=revision+1,updated_at=:updated_at,
              updated_by=:updated_by WHERE team=:team AND id=:id AND revision=:previous""", vals)
         if updated.rowcount != 1:
             raise APIError(409, "Someone changed this record. Refresh before trying again.")
@@ -369,6 +395,7 @@ ROOT_STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
                "/locale.js": ("locale.js", "text/javascript; charset=utf-8"),
                "/sectors.js": ("sectors.js", "text/javascript; charset=utf-8"),
                "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+               "/reports.js": ("reports.js", "text/javascript; charset=utf-8"),
                "/camera.js": ("camera.js", "text/javascript; charset=utf-8"),
                "/vendor/ocr/tesseract.min.js": ("vendor/ocr/tesseract.min.js", "text/javascript; charset=utf-8"),
                "/vendor/ocr/worker.min.js": ("vendor/ocr/worker.min.js", "text/javascript; charset=utf-8"),
