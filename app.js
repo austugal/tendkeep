@@ -227,3 +227,49 @@ setInterval(render,30000);syncForm();render();
 if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="127.0.0.1"||location.hostname==="localhost")){
  navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
+
+// The field guide is an independent, fictional example. It never writes records.
+(()=>{
+ const tour=document.getElementById("tour");
+ const view=document.getElementById("tour-view");
+ const cases=[...tour.querySelectorAll("[data-tour-case]")];
+ const drawings=[...tour.querySelectorAll(".field-drawing")];
+ const stages=[...tour.querySelectorAll(".field-stages li")];
+ const story=tour.querySelector(".field-story");
+ const prev=document.getElementById("tour-prev"),next=document.getElementById("tour-next");
+ const items=[
+  ["Black USB-C charger","Log the charger and its storage location: bin B04.","Reception searches by description and checks the likely match.","Staff verify the claim before recording the return."],
+  ["Loose door hinge","Log the loose hinge and identify the meeting-room door.","Assign Engineering and state what they need to check.","Engineering confirms the repair before closing the record."],
+  ["Projector kit","Log the kit, the loan reference and when it is due back.","Give Events the return location and the next check.","Events check the contents before marking the kit returned."]
+ ];
+ const motionToggle=document.getElementById("field-motion-toggle");
+ const cover=document.querySelector(".overview");
+ motionToggle.addEventListener("click",()=>{
+  const paused=motionToggle.getAttribute("aria-pressed")!=="true";
+  motionToggle.setAttribute("aria-pressed",String(paused));
+  cover.dataset.still=String(paused);
+  cover.src=cover.src.split("#")[0]+(paused?"#still":"");
+ });
+ let example=0, step=0, motion;
+ function show(animate=false){
+  view.dataset.case=String(example);
+  cases.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===example)));
+  drawings.forEach((d,i)=>d.hidden=i!==example);
+  stages.forEach((s,i)=>i===step?s.setAttribute("aria-current","step"):s.removeAttribute("aria-current"));
+  document.getElementById("tour-ref").textContent="0"+(step+1)+" / 03";
+  document.getElementById("tour-title").textContent=L(items[example][0]);
+  document.getElementById("tour-action").textContent=L(items[example][step+1]);
+  prev.setAttribute("aria-disabled",String(step===0));
+  next.textContent=L(step===2?"Restart this example":"Next step");
+  if(motion)motion.cancel();
+  if(animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&story.animate)
+   motion=story.animate([{opacity:.55,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:245,easing:"cubic-bezier(.2,.7,.25,1)"});
+ }
+ cases.forEach((b,i)=>b.addEventListener("click",()=>{example=i;step=0;show(true)}));
+ prev.addEventListener("click",()=>{if(step){step--;show(true)}});
+ next.addEventListener("click",()=>{step=(step+1)%3;show(true)});
+ function openFromLink(){if(location.hash==="#tour")tour.open=true}
+ window.addEventListener("hashchange",openFromLink);
+ document.addEventListener("ns:locale",()=>show());
+ openFromLink();show();
+})();

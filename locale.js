@@ -153,7 +153,31 @@ Queue summary|Resumen de la cola|Resumo da fila
 SECTOR PLAYBOOK|CASOS DE USO|CASOS DE UTILIZAÇÃO
 From “who has it?” to “here’s what’s next.”|De «¿quién lo tiene?» a «esto es lo que toca hacer».|De «quem tem isto?» a «é isto que falta fazer».
 For desks still juggling a binder, spreadsheet and group chat. Illustrative workflows, not customer case studies.|Para equipos que aún usan archivadores, hojas de cálculo y chats. Son ejemplos de uso, no casos de clientes.|Para equipas que ainda usam dossiers, folhas de cálculo e conversas de grupo. São exemplos de utilização, não casos de clientes.
-Isometric overview of TendKeep: photo capture, staff confirmation, handover and resolution|Vista isométrica: captura, confirmación, relevo y resolución|Visão isométrica: captura, confirmação, passagem de turno e resolução
+TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.|Guía de TendKeep: un cargador, una bisagra y un kit de proyector, cada uno con un equipo y un siguiente paso.|Guia TendKeep: um carregador, uma dobradiça e um kit de projetor, cada um com uma equipa e um próximo passo.
+Pause artwork motion|Pausar la animación|Pausar a animação
+Explore the interactive handover|Explorar el relevo interactivo|Explorar a passagem de turno interativa
+TENDKEEP / FIELD GUIDE|TENDKEEP / GUÍA PRÁCTICA|TENDKEEP / GUIA PRÁTICO
+Follow a record through the shift|Sigue un registro durante el turno|Acompanha um registo durante o turno
+Fictional examples. This tour does not change your records.|Ejemplos ficticios. Este recorrido no modifica tus registros.|Exemplos fictícios. Este percurso não altera os teus registos.
+Choose a workflow|Elige un proceso|Escolhe um processo
+Lost property|Objetos perdidos|Objetos perdidos
+Repairs|Reparaciones|Reparações
+Equipment loans|Préstamos de equipo|Empréstimos de equipamento
+Handover stages|Etapas del relevo|Etapas da passagem de turno
+Previous step|Paso anterior|Passo anterior
+Next step|Siguiente paso|Próximo passo
+Restart this example|Reiniciar el ejemplo|Recomeçar o exemplo
+Loose door hinge|Bisagra de puerta suelta|Dobradiça de porta solta
+Projector kit|Kit de proyector|Kit de projetor
+Log the charger and its storage location: bin B04.|Registra el cargador y dónde se guarda: caja B04.|Regista o carregador e onde está guardado: caixa B04.
+Reception searches by description and checks the likely match.|Recepción busca por descripción y comprueba la posible coincidencia.|A receção pesquisa pela descrição e verifica a possível correspondência.
+Staff verify the claim before recording the return.|El personal verifica la reclamación antes de registrar la devolución.|A equipa verifica o pedido antes de registar a devolução.
+Log the loose hinge and identify the meeting-room door.|Registra la bisagra suelta e identifica la puerta de la sala.|Regista a dobradiça solta e identifica a porta da sala.
+Assign Engineering and state what they need to check.|Asigna la tarea a Mantenimiento e indica qué debe comprobar.|Atribui a tarefa à Manutenção e indica o que deve verificar.
+Engineering confirms the repair before closing the record.|Mantenimiento confirma la reparación antes de cerrar el registro.|A Manutenção confirma a reparação antes de encerrar o registo.
+Log the kit, the loan reference and when it is due back.|Registra el kit, la referencia del préstamo y la hora de devolución.|Regista o kit, a referência do empréstimo e a hora de devolução.
+Give Events the return location and the next check.|Indica a Eventos dónde se devuelve y qué debe comprobar.|Indica à equipa de Eventos o local de devolução e o que deve verificar.
+Events check the contents before marking the kit returned.|Eventos comprueba el contenido antes de marcar el kit como devuelto.|A equipa de Eventos verifica o conteúdo antes de registar a devolução.
 Privacy & support|Privacidad y ayuda|Privacidade e apoio
 `;
 const table = Object.fromEntries(pairs.trim().split("\n").map(row=>{const [key,es,pt]=row.split("|");return [key,[es,pt]];}));
@@ -174,7 +198,7 @@ function translate(){
  for(const [n,s] of originals)n.nodeValue=s.replace(/\S(?:[\s\S]*\S)?/,v=>L(v));
  for(const [e,k,v] of attributes)e.setAttribute(k,L(v));
  const overview=document.querySelector(".overview");
- overview.src=lang==="en"?"tendkeep-overview.svg":lang==="es"?"tendkeep-overview-es.svg":"tendkeep-overview-pt.svg";
+ overview.src=(lang==="en"?"tendkeep-overview.svg":lang==="es"?"tendkeep-overview-es.svg":"tendkeep-overview-pt.svg")+(overview.dataset.still==="true"?"#still":"");
 }
 const pick=document.getElementById("locale");pick.value=lang;
 pick.addEventListener("change",()=>{lang=pick.value;try{localStorage.setItem("nextshift.language",lang)}catch{}translate();document.dispatchEvent(new Event("ns:locale"));});

@@ -1,7 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://storage.googleapis.com; img-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#0b141f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>TendKeep · Shift operations</title><link rel="stylesheet" href="style.css"><script defer src="sectors.js"></script><script defer src="locale.js"></script><script defer src="app.js"></script></head>
 <body><main>
 <header class="brand"><div><span class="eyebrow">TENDKEEP / OPERATIONS LOG</span><h1>Found items. Open repairs. Borrowed gear. Taken care of.</h1><p>Find the customer’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.</p></div><div class="brand-actions"><label class="locale-label">Language<select id="locale"><option value="en" translate="no">English</option><option value="es" translate="no">Español</option><option value="pt-PT" translate="no">Português (Portugal)</option></select></label><span class="local">● One shared browser · no cloud account</span><button id="samples">Try a sample handover</button></div></header>
-<img src="tendkeep-overview.svg" class="overview" alt="Isometric overview of TendKeep: photo capture, staff confirmation, handover and resolution">
+<img src="tendkeep-overview.svg" class="overview" width="1140" height="540" alt="TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.">
+<div class="field-motion"><button type="button" class="field-motion-toggle" id="field-motion-toggle" aria-pressed="false">Pause artwork motion</button></div>
+<details id="tour" class="field-tour">
+<summary>Explore the interactive handover</summary>
+<div class="field-inner">
+<p class="field-kicker">TENDKEEP / FIELD GUIDE</p>
+<h2>Follow a record through the shift</h2>
+<p class="field-note">Fictional examples. This tour does not change your records.</p>
+<div class="field-cases" role="group" aria-label="Choose a workflow">
+<button type="button" aria-controls="tour-view" aria-pressed="true" data-tour-case="0">Lost property</button>
+<button type="button" aria-controls="tour-view" aria-pressed="false" data-tour-case="1">Repairs</button>
+<button type="button" aria-controls="tour-view" aria-pressed="false" data-tour-case="2">Equipment loans</button>
+</div>
+<div class="field-grid" id="tour-view" data-case="0">
+<div class="field-plate" aria-hidden="true"><div class="field-drawing"><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M37 67c-17 1-24 13-24 23 0 11 8 19 20 19h70c9 0 16-6 16-14S112 82 104 82H85" fill="none"/><rect x="36" y="46" width="48" height="43" rx="8"/><path d="M84 55h14m-14 17h14M49 57h22m-22 8h14" fill="none"/></g></svg></div><div class="field-drawing" hidden><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M19 48h43v55H19zM63 48h43v55H63z"/><path d="M62 43v65m-5-53h11m-11 13h11m-11 13h11m-11 13h11" fill="none"/><circle cx="32" cy="61" r="3"/><circle cx="32" cy="90" r="3"/><circle cx="93" cy="61" r="3"/><circle cx="93" cy="90" r="3"/></g></svg></div><div class="field-drawing" hidden><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M46 57V45a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v12" fill="none"/><rect x="14" y="57" width="102" height="46" rx="7"/><path d="M14 74h102M36 67v15m56-15v15m-38 8h22" fill="none"/></g></svg></div></div>
+<div class="field-sheet">
+<ol class="field-stages" aria-label="Handover stages">
+<li aria-current="step">Log it</li><li>Hand it over</li><li>Close the loop</li>
+</ol>
+<div class="field-story" aria-live="polite" aria-atomic="true">
+<p class="field-ref" id="tour-ref" translate="no">01 / 03</p>
+<h3 id="tour-title">Black USB-C charger</h3>
+<p id="tour-action">Log the charger and its storage location: bin B04.</p>
+</div>
+</div>
+</div>
+<div class="field-controls"><button type="button" id="tour-prev" aria-controls="tour-view">Previous step</button><button type="button" id="tour-next" aria-controls="tour-view">Next step</button></div>
+</div></details>
 <nav aria-label="Workspace"><button id="desk-tab" aria-pressed="true">Operations desk</button><button id="sectors-tab" aria-pressed="false">Where it fits</button></nav>
 <section id="desk">
 <div class="quickstart" aria-label="How it works">

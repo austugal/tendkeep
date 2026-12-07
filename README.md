@@ -1,5 +1,7 @@
 # TendKeep
-![Isometric TendKeep operations blueprint](tendkeep-overview.svg)
+[![TendKeep field guide: three records, three next actions](tendkeep-overview.svg)](https://austugal.github.io/tendkeep/#tour)
+
+[Explore the interactive handover →](https://austugal.github.io/tendkeep/#tour) · [How the artwork was made](design/README.md)
 
 **Found items. Open repairs. Borrowed gear. Taken care of.** The shared-desk log for found items, unfinished repairs and borrowed gear. Designed for one staff workstation at a stable URL. No cloud account required. Open `index.html` in desktop Chrome/Edge (or serve this folder over HTTP for a consistent browser origin). Select **Try a sample handover**. Search `black charger braided`, open the likely match, and use the explicit verification step to record a return.
 

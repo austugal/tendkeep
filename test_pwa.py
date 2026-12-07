@@ -33,6 +33,35 @@ with sync_playwright() as pw:
             p.locator("#search").fill(query)
             p.get_by_role("heading",name=result).wait_for()
             assert p.locator(".overview").evaluate("(e)=>e.naturalWidth")>0
+        p.locator("#tour summary").click()
+        p.get_by_role("button",name="Equipment loans",exact=True).click()
+        assert p.locator("#tour-title").inner_text()=="Projector kit"
+        assert p.locator("#tour-ref").inner_text()=="01 / 03"
+        p.locator("#tour-next").focus()
+        p.keyboard.press("Enter")
+        assert p.locator(".field-stages [aria-current=step]").inner_text()=="Hand it over"
+        p.keyboard.press("Enter")
+        assert "check the contents" in p.locator("#tour-action").inner_text()
+        assert p.locator("#active-count").inner_text()=="3"
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        p.locator("#locale").select_option("es")
+        assert p.locator("#tour-title").inner_text()=="Kit de proyector"
+        assert "comprueba el contenido" in p.locator("#tour-action").inner_text()
+        p.locator("#locale").select_option("pt-PT")
+        assert p.locator("#tour-title").inner_text()=="Kit de projetor"
+        assert "verifica o conteúdo" in p.locator("#tour-action").inner_text()
+        p.locator("#field-motion-toggle").click()
+        assert p.locator(".overview").get_attribute("src").endswith("#still")
+        p.locator("#locale").select_option("en")
+        assert p.locator(".overview").get_attribute("src")=="tendkeep-overview.svg#still"
+        p.locator("#field-motion-toggle").click()
+        p.emulate_media(reduced_motion="reduce")
+        p.locator("#tour-prev").click()
+        assert p.locator(".field-story").evaluate("(el) => el.getAnimations().length")==0
+        assert p.locator("#field-motion-toggle").is_hidden()
+        p.goto(url+"#tour")
+        assert p.locator("#tour").evaluate("(el) => el.open")
+        p.locator("#tour summary").click()
         ctx.set_offline(True)
         p.reload()
         p.get_by_role("heading",name="Shift queue").wait_for()
