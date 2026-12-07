@@ -102,6 +102,7 @@ function details(id){
  if(!$("detail").open)$("detail").showModal();
 }
 function clearPhoto(){
+ window.tendCamera?.reset();
  photoVersion++;proposal="";if(photoUrl)URL.revokeObjectURL(photoUrl);
  photoUrl="";$("preview").removeAttribute("src");$("preview").hidden=true;$("photo").value="";
  $("apply").hidden=true;$("suggest").disabled=true;
@@ -119,7 +120,7 @@ $("photo").onchange=()=>{
  const f=$("photo").files[0];clearPhoto();if(!f)return;
  if(f.size>8*1024*1024||!["image/jpeg","image/png","image/webp"].includes(f.type)){$("vision-state").textContent=L("Use a JPEG, PNG or WebP under 8 MB.");return}
  photoUrl=URL.createObjectURL(f);$("preview").src=photoUrl;
- $("preview").onload=()=>{if(!photoUrl)return;$("preview").hidden=false;$("suggest").disabled=false};
+ $("preview").onload=()=>{if(!photoUrl)return;$("preview").hidden=false;$("suggest").disabled=false;window.tendCamera?.analyze(f,$("preview"))};
  $("preview").onerror=()=>{clearPhoto();$("vision-state").textContent=L("Image could not be decoded. Continue manually.")};
 };
 function script(url,hash,test){
@@ -273,3 +274,27 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
  document.addEventListener("ns:locale",()=>show());
  openFromLink();show();
 })();
+
+
+// Only the private server enables the team queue. No local records are imported.
+if(document.querySelector('meta[name="tendkeep-shared"][content="enabled"]')){
+ $("open-team").hidden=false;
+ const stage=$("stage-team");
+ stage.hidden=false;
+ stage.onclick=()=>{
+  const workflow={found:"Lost property",repair:"Maintenance",loan:"Loan"}[$("type").value];
+  if(!workflow){say("Open the shared queue to work with the team.");return}
+  const restricted=$("type").value==="found"&&$("sensitive").checked;
+  const tags=$("tags").value.trim(), model=window.tendCamera?.confirmedModel();
+  const modelInTags=model&&tags.split(",").some(tag=>tag.trim()===model);
+  const title=$("title").value.trim();
+  const summary=restricted?L("Restricted item"):(modelInTags
+   ?[model,title,tags.split(",").map(tag=>tag.trim()).filter(tag=>tag!==model).join(", ")].filter(Boolean).join(" · ")
+   :[title,tags].filter(Boolean).join(" · "));
+  if(!summary){say("Add a short description first.");return}
+  const draft={workflow,summary:summary.slice(0,120),location:$("location").value.trim().slice(0,75),next_action:$("action").value.trim().slice(0,110)};
+  try{sessionStorage.setItem("tendkeep.team-draft",JSON.stringify(draft));}catch{say("The browser could not prepare a shared draft.");return}
+  clearPhoto();
+  location.assign("./team/");
+ };
+}

@@ -17,16 +17,22 @@ jobs:
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
       - run: python prep_test_assets.py /tmp/next-shift-test
+      - name: Verify and stage pinned on-device OCR assets
+        run: python prep_ocr_assets.py .
       - name: Run browser acceptance and offline tests
         run: |
           python -m http.server 8760 --bind 127.0.0.1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           DR_URL=http://127.0.0.1:8760/ FR_TEST_ASSETS=/tmp/next-shift-test FR_TEST_PHOTO=/tmp/next-shift-test/coffee.png python test_smoke.py
           DR_URL=http://127.0.0.1:8760/ python test_pwa.py
+          DR_URL=http://127.0.0.1:8760/ python camera-tests/browser.py
+      - name: Verify the private team queue on two browser sessions
+        run: TEAM_BROWSER=default python team/test_team.py
       - name: Stage static release
         run: |
           mkdir -p dist
-          cp index.html app.js locale.js sectors.js style.css tendkeep-overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
+          cp index.html app.js camera.js locale.js sectors.js style.css tendkeep-overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
+          cp -r vendor dist/
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TendKeep | Shared queue</title><link rel="stylesheet" href="/team/board.css"><script defer src="/team/board.js"></script></head>
+<body><main>
+<header><div><p class="eyebrow">TENDKEEP / PRIVATE WORKSPACE</p><h1>Shared handover</h1><p class="sub">Found items, repairs and loans for your signed-in team.</p></div><a href="/">Device-only log</a></header>
+<p id="message" aria-live="polite" role="status"></p>
+<section id="login"><h2>Staff sign-in</h2><p>No public links or self-registration. Ask your workspace administrator for an account.</p><form id="login-form"><label>Username<input name="username" autocomplete="username" required maxlength="40"></label><label>Passphrase<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label><button>Sign in</button></form></section>
+<div id="board" hidden>
+<section class="toolbar" aria-label="Workspace controls"><div><strong id="identity"></strong><p id="refreshed"></p></div><div class="actions"><button id="refresh" type="button" class="secondary">Refresh</button><button id="signout" type="button" class="secondary">Sign out</button></div></section>
+<section id="linked" hidden aria-labelledby="linked-title"><p class="eyebrow">SHARED RECORD</p><h2 id="linked-title"></h2><p id="linked-meta"></p><p id="linked-note"></p><button id="linked-edit" type="button" class="secondary">Edit record</button></section>
+<section><h2>New handover</h2><p id="draft-notice" hidden>A device-only draft was staged. Check these fields before you save them to the shared queue.</p><form id="record-form">
+<div class="field-grid"><label>Workflow<select name="workflow"><option>Lost property</option><option>Maintenance</option><option>Loan</option></select></label><label>Item or issue<input name="title" required maxlength="120"></label><label>Location / storage<input name="location" required maxlength="80"></label><label>Next action<input name="next_action" maxlength="180"></label><label>Assigned to<select name="assignee"></select></label><label>Due date<input name="due" type="date"></label></div>
+<p class="hint">Use operational details only. Do not enter customer names, contact details, identification, or sensitive images. Nothing from the device-only log is shared automatically.</p>
+<button>Add to shared queue</button></form></section>
+<section><h2>Team queue</h2><div class="field-grid"><label>Search records<input id="search" type="search" placeholder="Item, location, next action…" maxlength="120"></label><label>Show<select id="filter"><option value="active">Active</option><option value="mine">Assigned to me</option><option value="closed">Closed</option><option value="all">All</option></select></label></div><p id="record-count" class="hint"></p><ul id="records" aria-label="Shared records"></ul></section>
+<section id="editor" hidden><h2>Edit record</h2><p id="record-meta" class="hint"></p><p id="conflict" role="alert" hidden></p><button id="reload-record" type="button" class="secondary" hidden>Load latest and discard this draft</button>
+<form id="edit-form"><div class="field-grid"><label>Item or issue<input name="title" required maxlength="120"></label><label>Location / storage<input name="location" required maxlength="80"></label><label>Next action<input name="next_action" maxlength="180"></label><label>Assigned to<select name="assignee"></select></label><label>Due date<input name="due" type="date"></label><label>Status<select name="state"></select></label></div>
+<label id="confirm-container" class="check" hidden><input name="confirmed" type="checkbox"> <span id="confirm-copy"></span></label>
+<div class="actions"><button id="save-edit">Save change</button><button type="button" id="cancel-edit" class="secondary">Cancel</button></div></form></section>
+</div></main></body></html>

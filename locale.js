@@ -36,6 +36,36 @@ Storage or checkout location|Lugar de almacenaje o recogida|Local de armazenamen
 Responsible team|Equipo responsable|Equipa responsável
 Next action|Siguiente paso|Próximo passo
 Follow-up due|Fecha y hora de seguimiento|Data e hora de seguimento
+Use camera|Usar cámara|Usar a câmara
+Take photo with device camera|Hacer foto con la cámara del dispositivo|Tirar fotografia com a câmara do dispositivo
+Camera preview|Vista previa de la cámara|Pré-visualização da câmara
+Capture photo|Hacer foto|Tirar fotografia
+Close camera|Cerrar cámara|Fechar a câmara
+Use confirmed model tag|Usar el modelo confirmado|Usar o modelo confirmado
+Aim at the printed model name or number. Keep serial numbers, IMEI and customer details out of the frame.|Apunta al nombre o número de modelo impreso. Deja fuera los números de serie, el IMEI y los datos de clientes.|Aponta ao nome ou número de modelo impresso. Deixa fora os números de série, o IMEI e os dados de clientes.
+Open shared queue|Abrir cola compartida|Abrir fila partilhada
+Review in shared queue|Revisar en la cola compartida|Rever na fila partilhada
+Open the shared queue to work with the team.|Abre la cola compartida para trabajar con el equipo.|Abre a fila partilhada para trabalhares com a equipa.
+Add a short description first.|Añade primero una descripción breve.|Adiciona primeiro uma descrição curta.
+The browser could not prepare a shared draft.|El navegador no pudo preparar el borrador compartido.|O navegador não conseguiu preparar o rascunho partilhado.
+Camera photo format not supported. Choose a JPEG, PNG or WebP under 8 MB.|Formato no compatible. Elige un JPEG, PNG o WebP de menos de 8 MB.|Formato não suportado. Escolhe um JPEG, PNG ou WebP com menos de 8 MB.
+Photo captured. Checking visible labels.|Foto hecha. Comprobando las etiquetas visibles.|Fotografia tirada. A verificar as etiquetas visíveis.
+Camera transfer unavailable. Save the photo and choose it with the file picker.|No se pudo transferir la foto. Guárdala y selecciónala como archivo.|Não foi possível transferir a fotografia. Guarda-a e seleciona-a como ficheiro.
+Live camera unavailable. Use the device camera picker or choose a saved photo.|La cámara en directo no está disponible. Usa la cámara del dispositivo o elige una foto guardada.|A câmara em direto não está disponível. Usa a câmara do dispositivo ou escolhe uma fotografia guardada.
+Allow camera access to take a photo.|Permite el acceso a la cámara para hacer una foto.|Autoriza o acesso à câmara para tirar uma fotografia.
+Frame the visible model label. Keep serial and IMEI numbers out of view.|Encuadra la etiqueta del modelo. Deja fuera el número de serie y el IMEI.|Enquadra a etiqueta do modelo. Deixa fora o número de série e o IMEI.
+Camera permission denied or unavailable. Use the device camera picker or a saved photo.|No hay acceso a la cámara. Usa la cámara del dispositivo o una foto guardada.|Sem acesso à câmara. Usa a câmara do dispositivo ou uma fotografia guardada.
+The camera could not capture a photo.|No se pudo hacer la foto.|Não foi possível tirar a fotografia.
+Camera closed.|Cámara cerrada.|Câmara fechada.
+Reading visible model text locally…|Leyendo el texto visible del modelo en el dispositivo…|A ler o texto visível do modelo no dispositivo…
+Visible model code suggests:|El código de modelo visible sugiere:|O código de modelo visível sugere:
+Visible label suggests:|La etiqueta visible sugiere:|A etiqueta visível sugere:
+Confirm the exact model before saving.|Confirma el modelo exacto antes de guardar.|Confirma o modelo exato antes de guardar.
+Several model names were visible. Confirm manually.|Se ven varios modelos. Confírmalo manualmente.|São visíveis vários modelos. Confirma manualmente.
+No reliable exact model. Try a clear photo of the model-name screen or type it manually.|No se pudo identificar el modelo exacto. Prueba con una foto nítida de la pantalla del modelo o escríbelo tú.|Não foi possível identificar o modelo exato. Experimenta uma fotografia nítida do ecrã do modelo ou escreve-o manualmente.
+Local model reading unavailable. You can enter the model manually.|La lectura local no está disponible. Puedes escribir el modelo.|A leitura local não está disponível. Podes escrever o modelo.
+Not enough room in Search details. Remove a tag or enter the model manually.|No hay espacio en los detalles de búsqueda. Quita una etiqueta o escribe el modelo.|Não há espaço nos detalhes de pesquisa. Remove uma etiqueta ou escreve o modelo.
+Model tag added. Review the record and save it.|Modelo añadido. Revisa y guarda el registro.|Modelo adicionado. Revê e guarda o registo.
 Item photo|Foto del objeto|Foto do objeto
 optional, not saved|opcional, no se guarda|opcional, não é guardada
 Temporary item photo|Foto temporal del objeto|Foto temporária do objeto

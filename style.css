@@ -68,3 +68,11 @@ dl{display:grid;grid-template-columns:7rem 1fr;gap:4px;margin:.7em 0}dd{margin:0
 .field-motion-toggle{min-height:44px;background:transparent;border-color:transparent;font-size:.81rem}
 .field-motion-toggle[aria-pressed=true]{text-decoration:underline;text-underline-offset:.2em}
 @media(prefers-reduced-motion:reduce){.field-motion{display:none}}
+
+.camera-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.5rem}
+.camera-hint,#camera-status,#phone-findings{margin:.45rem 0;font-size:.88rem;color:var(--muted)}
+#camera-status:empty,#phone-findings:empty{margin:0}
+#camera-panel{display:grid;gap:.5rem;margin-top:.5rem}
+#camera-panel[hidden],#open-team[hidden]{display:none}
+#camera-preview{display:block;width:min(100%,36rem);max-height:55vh;object-fit:contain;background:#101416;border-radius:8px}
+#open-team{align-self:center}
