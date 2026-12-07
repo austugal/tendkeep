@@ -2,7 +2,7 @@
 (() => {
 const pairs = `Language|Idioma|Idioma
 Found items. Open repairs. Borrowed gear. Taken care of.|Objetos encontrados. Reparaciones pendientes. Material prestado. Todo bajo control.|Objetos encontrados. Reparações pendentes. Material emprestado. Tudo tratado.
-Find the guest’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.|Encuentra el cargador, sigue la reparación pendiente y recupera el equipo prestado. Deja claros la ubicación, el equipo responsable y el siguiente paso.|Encontra o carregador, acompanha a reparação pendente e recupera o equipamento emprestado. Regista a localização, a equipa responsável e o próximo passo.
+Find the customer’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.|Encuentra el cargador, sigue la reparación pendiente y recupera el equipo prestado. Deja claros la ubicación, el equipo responsable y el siguiente paso.|Encontra o carregador, acompanha a reparação pendente e recupera o equipamento emprestado. Regista a localização, a equipa responsável e o próximo passo.
 ● One shared browser · no cloud account|● Un navegador compartido · sin cuenta en la nube|● Um navegador partilhado · sem conta na nuvem
 Try a sample handover|Probar un relevo de ejemplo|Experimentar uma passagem de turno
 Operations desk|Mesa de operaciones|Balcão de operações
@@ -66,10 +66,10 @@ Cancel|Cancelar|Cancelar
 Review handover export|Revisar el parte de relevo|Rever a passagem de turno
 This file contains active records, without photos or history. Check all text for personal information before sending it anywhere.|Este archivo contiene registros activos, sin fotos ni historial. Comprueba que no haya datos personales antes de compartirlo.|Este ficheiro contém os registos ativos, sem fotos nem histórico. Confirma que não há dados pessoais antes de o partilhares.
 Download handover JSON|Descargar relevo en JSON|Descarregar passagem de turno em JSON
-Use one managed browser profile and back up the log. This is not a shared cloud system or an authoritative record. No guest names, room-linked identities, credentials, IDs or payment details.|Usa un perfil de navegador administrado y guarda copias de seguridad. No es un sistema en la nube ni un registro oficial. No escribas nombres, datos que identifiquen al huésped, credenciales, documentos de identidad ni datos de pago.|Usa um perfil de navegador gerido e faz cópias de segurança. Não é um sistema na nuvem nem um registo oficial. Não introduzas nomes, dados que identifiquem hóspedes, credenciais, documentos de identificação ou dados de pagamento.
-The public demo is for sample data only. Do not enter real guest information.|La demo pública es solo para datos de ejemplo. No introduzcas datos reales de huéspedes.|A demonstração pública destina-se apenas a dados de exemplo. Não introduzas dados reais de hóspedes.
+Use one managed browser profile and back up the log. This is not a shared cloud system or an authoritative record. No customer names, room-linked identities, credentials, IDs or payment details.|Usa un perfil de navegador administrado y guarda copias de seguridad. No es un sistema en la nube ni un registro oficial. No escribas nombres, datos que identifiquen al cliente, credenciales, documentos de identidad ni datos de pago.|Usa um perfil de navegador gerido e faz cópias de segurança. Não é um sistema na nuvem nem um registo oficial. Não introduzas nomes, dados que identifiquem clientes, credenciais, documentos de identificação ou dados de pagamento.
+The public demo is for sample data only. Do not enter real customer information.|La demo pública es solo para datos de ejemplo. No introduzcas datos reales de clientes.|A demonstração pública destina-se apenas a dados de exemplo. Não introduzas dados reais de clientes.
 Black USB-C charger|Cargador USB-C negro|Carregador USB-C preto
-Guest reports a black charger|Un huésped busca un cargador negro|Um hóspede procura um carregador preto
+Customer reports a black charger|Un cliente busca un cargador negro|Um cliente procura um carregador preto
 Loose cupboard hinge|Bisagra del armario suelta|Dobradiça do armário solta
 Presentation kit|Equipo de presentación|Kit de apresentação
 Restricted item|Objeto restringido|Objeto restrito

@@ -4,7 +4,7 @@ const demoHost=location.hostname==="austugal.github.io", storage=demoHost?sessio
 if(demoHost){const b=document.createElement("p");b.id="demo-banner";b.className="demo-banner";document.querySelector("header").after(b);}
 const typeInfo={
  found:{label:"Lost property",states:["Stored","Claim pending","Returned","Disposed"],loc:"Storage location",ph:"Secure cabinet · bin B04",example:"Black USB-C charger"},
- inquiry:{label:"Lost-item inquiry",states:["Looking","Possible match","Closed"],loc:"Last known location",ph:"Lobby seating area",example:"Guest reports a black charger"},
+ inquiry:{label:"Lost-item inquiry",states:["Looking","Possible match","Closed"],loc:"Last known location",ph:"Lobby seating area",example:"Customer reports a black charger"},
  repair:{label:"Maintenance",states:["Open","Assigned","Resolved"],loc:"Work location",ph:"Ground floor · service corridor",example:"Loose cupboard hinge"},
  loan:{label:"Equipment loan",states:["Out","Exception","Returned"],loc:"Storage or checkout location",ph:"AV desk · kit A07",example:"Presentation kit"}
 };
@@ -35,7 +35,7 @@ function match(r,query){
  return [...new Set(query.filter(w=>terms.has(w)))];
 }
 function render(){
- const active=flags(), live=records.some(r=>!r.demo);if(demoHost)$("demo-banner").textContent=L("The public demo is for sample data only. Do not enter real guest information.");
+ const active=flags(), live=records.some(r=>!r.demo);if(demoHost)$("demo-banner").textContent=L("The public demo is for sample data only. Do not enter real customer information.");
  $("active-count").textContent=active.length;$("due-count").textContent=active.filter(overdue).length;$("closed-count").textContent=records.length-active.length;
  const q=words($("search").value);
  const choose=$("kind").value, scope=$("show").value;

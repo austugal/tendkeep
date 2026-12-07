@@ -19,6 +19,13 @@ with sync_playwright() as pw:
             ("en","Operations desk","Where it fits","black charger","Black USB-C charger")]:
             p.locator("#locale").select_option(code)
             assert p.locator("html").get_attribute("lang")==code
+            p.locator("#type").select_option("inquiry")
+            assert p.locator("#title").get_attribute("placeholder")=={
+                "es": "Un cliente busca un cargador negro",
+                "pt-PT": "Um cliente procura um carregador preto",
+                "en": "Customer reports a black charger",
+            }[code]
+            p.locator("#type").select_option("found")
             p.get_by_role("button",name=heading,exact=True).wait_for()
             p.get_by_role("button",name=selector,exact=True).click()
             assert p.locator(".sectors article").count()==10
