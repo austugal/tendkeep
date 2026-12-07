@@ -21,7 +21,7 @@
 <path d="M687 243h260m-260 44h260m-260 42h260m-260 43h260" stroke="#6682a4" opacity=".58" />
 <g class="micro"><text x="687" y="271" data-i="owner">RESPONSABLE</text><text x="687" y="314" data-i="due">PLAZO</text><text x="687" y="357" data-i="status">ESTADO</text></g>
 <path d="M818 268h109m-109 43h78m-78 43h103" fill="none" stroke="#a4b8ce" stroke-width="4" stroke-linecap="round" opacity=".59" />
-<rect x="687" y="388" width="259" height="39" rx="8" fill="#1d584e" stroke="#82f3cf" /><path d="m705 407 6 6 11-13" fill="none" stroke="#9df9da" stroke-width="2.7" class="verified" stroke-linecap="round" stroke-linejoin="round" /><text x="737" y="413" class="micro" style="fill:#caffea" data-i="confirmed">VALIDADO POR EL PERSONAL</text>
+<rect x="687" y="388" width="259" height="39" rx="8" fill="#1d584e" stroke="#82f3cf" /><path d="m705 407 6 6 11-13" fill="none" stroke="#9df9da" stroke-width="2.7" class="verified" stroke-linecap="round" stroke-linejoin="round" /><text x="737" y="413" class="micro" style="fill:#caffea" data-i="confirmed">EQUIPO CONFIRMADO</text>
 <g transform="translate(48 527)"><circle r="5" cx="3" cy="2" fill="#78f1cc" /><text x="20" y="7" class="micro" data-i="outcome">CAPTURAR → REVISAR → ENTREGAR</text></g>
 <text x="1027" y="534" text-anchor="end" class="micro" data-i="review">SEGUIR Y CERRAR</text>
 </svg>
