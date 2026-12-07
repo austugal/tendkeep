@@ -1,0 +1,182 @@
+"use strict";
+(() => {
+const pairs = `Language|Idioma|Idioma
+The next shift shouldn’t have to guess.|El siguiente turno no debería tener que adivinar.|O turno seguinte não devia ter de adivinhar.
+Find the guest’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.|Encuentra el cargador, sigue la reparación pendiente y recupera el equipo prestado. Deja claros la ubicación, el equipo responsable y el siguiente paso.|Encontra o carregador, acompanha a reparação pendente e recupera o equipamento emprestado. Regista a localização, a equipa responsável e o próximo passo.
+● One shared browser · no cloud account|● Un navegador compartido · sin cuenta en la nube|● Um navegador partilhado · sem conta na nuvem
+Try a sample handover|Probar un relevo de ejemplo|Experimentar uma passagem de turno
+Operations desk|Mesa de operaciones|Balcão de operações
+Where it fits|Dónde encaja|Onde se aplica
+How it works|Cómo funciona|Como funciona
+Log it|Registra|Regista
+Choose an item, a repair or a loan. Say where it is.|Elige un objeto, una reparación o un préstamo. Indica dónde está.|Escolhe um objeto, uma reparação ou um empréstimo. Indica onde está.
+Hand it over|Pasa el relevo|Passa ao turno seguinte
+Give the next shift a responsible team and a next step.|Deja claro quién se encarga y qué toca hacer.|Deixa claro quem fica responsável e o que falta fazer.
+Close the loop|Cierra el registro|Fecha o registo
+Check what happened before recording a return or resolution.|Comprueba qué ha pasado antes de registrar una devolución o resolución.|Confirma o que aconteceu antes de registar uma devolução ou resolução.
+ACTIVE|ACTIVOS|ATIVOS
+DUE / OVERDUE|VENCIDOS / EN RETRASO|A VENCER / EM ATRASO
+RESOLVED|RESUELTOS|RESOLVIDOS
+01 / CAPTURE|01 / REGISTRO|01 / REGISTO
+New record|Nuevo registro|Novo registo
+Workflow|Flujo de trabajo|Tipo de registo
+Found item|Objeto encontrado|Objeto encontrado
+Lost property|Objetos perdidos|Objetos perdidos
+Lost-item inquiry|Consulta sobre un objeto perdido|Pedido de procura
+Maintenance|Mantenimiento|Manutenção
+Equipment loan|Préstamo de equipo|Empréstimo de equipamento
+Restricted item: no photo or identifying details|Objeto restringido: sin foto ni datos identificativos|Objeto restrito: sem foto nem dados identificativos
+Short description|Descripción breve|Descrição breve
+Search details|Detalles para la búsqueda|Detalhes para a pesquisa
+optional|opcional|opcional
+Storage location|Lugar de almacenamiento|Local de armazenamento
+Last known location|Última ubicación conocida|Última localização conhecida
+Work location|Lugar de la reparación|Local da reparação
+Storage or checkout location|Lugar de almacenaje o recogida|Local de armazenamento ou levantamento
+Responsible team|Equipo responsable|Equipa responsável
+Next action|Siguiente paso|Próximo passo
+Follow-up due|Fecha y hora de seguimiento|Data e hora de seguimento
+Item photo|Foto del objeto|Foto do objeto
+optional, not saved|opcional, no se guarda|opcional, não é guardada
+Temporary item photo|Foto temporal del objeto|Foto temporária do objeto
+Suggest object tag|Sugerir etiqueta del objeto|Sugerir etiqueta do objeto
+Use suggested tag|Usar la etiqueta sugerida|Usar a etiqueta sugerida
+Works for common objects only. Add specific details yourself.|Solo reconoce objetos comunes. Añade tú los detalles.|Só reconhece objetos comuns. Acrescenta os detalhes.
+Save confirmed record|Guardar registro confirmado|Guardar registo confirmado
+02 / HANDOVER|02 / RELEVO|02 / PASSAGEM DE TURNO
+Shift queue|Cola del turno|Fila do turno
+Log something new ↑|Nuevo registro ↑|Novo registo ↑
+Search the details staff confirmed. A match is a lead, not proof of ownership.|Busca en los detalles confirmados por el personal. Una coincidencia es una pista, no una prueba de propiedad.|Pesquisa nos detalhes confirmados pela equipa. Uma correspondência é uma pista, não uma prova de propriedade.
+Search records|Buscar registros|Pesquisar registos
+Type|Tipo|Tipo
+All workflows|Todos los tipos|Todos os tipos
+Repairs|Reparaciones|Reparações
+Loans|Préstamos|Empréstimos
+Show|Mostrar|Mostrar
+Active|Activos|Ativos
+Resolved|Resuelto|Resolvido
+All records|Todos los registros|Todos os registos
+Preview handover export|Revisar el parte de relevo|Rever a passagem de turno
+Download backup|Descargar copia de seguridad|Descarregar cópia de segurança
+Clear demo records|Borrar datos de ejemplo|Apagar dados de exemplo
+Restore records|Restaurar registros|Restaurar registos
+Review restore|Revisar la restauración|Rever o restauro
+Add new records|Añadir registros nuevos|Adicionar novos registos
+Cancel|Cancelar|Cancelar
+Review handover export|Revisar el parte de relevo|Rever a passagem de turno
+This file contains active records, without photos or history. Check all text for personal information before sending it anywhere.|Este archivo contiene registros activos, sin fotos ni historial. Comprueba que no haya datos personales antes de compartirlo.|Este ficheiro contém os registos ativos, sem fotos nem histórico. Confirma que não há dados pessoais antes de o partilhares.
+Download handover JSON|Descargar relevo en JSON|Descarregar passagem de turno em JSON
+Use one managed browser profile and back up the log. This is not a shared cloud system or an authoritative record. No guest names, room-linked identities, credentials, IDs or payment details.|Usa un perfil de navegador administrado y guarda copias de seguridad. No es un sistema en la nube ni un registro oficial. No escribas nombres, datos que identifiquen al huésped, credenciales, documentos de identidad ni datos de pago.|Usa um perfil de navegador gerido e faz cópias de segurança. Não é um sistema na nuvem nem um registo oficial. Não introduzas nomes, dados que identifiquem hóspedes, credenciais, documentos de identificação ou dados de pagamento.
+The public demo is for sample data only. Do not enter real guest information.|La demo pública es solo para datos de ejemplo. No introduzcas datos reales de huéspedes.|A demonstração pública destina-se apenas a dados de exemplo. Não introduzas dados reais de hóspedes.
+Black USB-C charger|Cargador USB-C negro|Carregador USB-C preto
+Guest reports a black charger|Un huésped busca un cargador negro|Um hóspede procura um carregador preto
+Loose cupboard hinge|Bisagra del armario suelta|Dobradiça do armário solta
+Presentation kit|Equipo de presentación|Kit de apresentação
+Restricted item|Objeto restringido|Objeto restrito
+Secure cabinet · bin B04|Armario seguro · B04|Armário seguro · B04
+Lobby seating area|Zona de asientos del vestíbulo|Zona de espera do átrio
+Ground floor · service corridor|Planta baja · pasillo de servicio|Rés do chão · corredor de serviço
+AV desk · kit A07|Mostrador audiovisual · kit A07|Balcão audiovisual · kit A07
+braided cable, Samsung|cable trenzado, Samsung|cabo entrançado, Samsung
+Front desk|Recepción|Receção
+Verify claimant before release|Verificar antes de entregar|Confirmar o proprietário antes da entrega
+Try black charger braided cable|Prueba «cargador negro cable trenzado»|Experimenta «carregador preto cabo entrançado»
+Stored|Guardado|Guardado
+Looking|En búsqueda|Em procura
+Claim pending|Reclamación pendiente|Pedido pendente
+Possible match|Posible coincidencia|Possível correspondência
+Returned|Devuelto|Devolvido
+Disposed|Desechado|Eliminado
+Open|Abrir|Abrir
+Assigned|Asignado|Atribuído
+Out|Prestado|Emprestado
+Exception|Incidencia|Ocorrência
+Closed|Cerrado|Fechado
+Status|Estado|Estado
+Reference|Referencia|Referência
+Details|Detalles|Detalhes
+Location|Ubicación|Localização
+Team|Equipo|Equipa
+Due|Vencimiento|Prazo
+Candidate|Posible coincidencia|Possível correspondência
+Not set|Sin fecha|Sem data
+Follow-up overdue|Seguimiento vencido|Seguimento em atraso
+Matched:|Coincide con:|Coincide com:
+SAMPLE|EJEMPLO|EXEMPLO
+No strong match. Try a short, distinctive detail or check the filters.|No hay coincidencias claras. Prueba un detalle distintivo o revisa los filtros.|Sem correspondências claras. Experimenta um pormenor distintivo ou verifica os filtros.
+No records in this view.|No hay registros en esta vista.|Não há registos nesta vista.
+Next status|Siguiente estado|Próximo estado
+(no status change)|(sin cambiar el estado)|(sem alterar o estado)
+Reason or next action|Motivo o siguiente paso|Motivo ou próximo passo
+Candidate found item|Posible objeto encontrado|Possível objeto encontrado
+No candidate linked|Ningún objeto vinculado|Nenhum objeto associado
+Previously linked:|Vinculado anteriormente:|Associado anteriormente:
+Verification or approval confirmed by staff|Verificación o aprobación confirmada por el personal|Verificação ou autorização confirmada pela equipa
+Save status|Guardar estado|Guardar estado
+Confirm staff verification or approval before closing.|Confirma la verificación o aprobación del personal antes de cerrar.|Confirma a verificação ou autorização da equipa antes de fechar.
+Enter a team and a reason or next action.|Indica el equipo y un motivo o siguiente paso.|Indica a equipa e o motivo ou próximo passo.
+Link a found item, or keep the inquiry open.|Vincula un objeto encontrado o deja abierta la consulta.|Associa um objeto encontrado ou mantém o pedido em aberto.
+The update was not saved.|No se ha guardado el cambio.|A alteração não foi guardada.
+Back to queue|Volver a la cola|Voltar à fila
+Delete this closed record|Eliminar este registro cerrado|Apagar este registo fechado
+Permanently remove this closed record from this browser? Existing exports are not deleted.|¿Eliminar este registro cerrado del navegador? No se borrarán las exportaciones existentes.|Apagar este registo fechado do navegador? As exportações anteriores não serão apagadas.
+Closed record removed.|Registro cerrado eliminado.|Registo fechado apagado.
+Local history|Historial local|Histórico local
+Checking photo locally…|Analizando la foto en el dispositivo…|A analisar a foto no dispositivo…
+Use a JPEG, PNG or WebP under 8 MB.|Usa un JPEG, PNG o WebP de menos de 8 MB.|Usa um JPEG, PNG ou WebP com menos de 8 MB.
+Image could not be decoded. Continue manually.|No se pudo abrir la imagen. Continúa manualmente.|Não foi possível abrir a imagem. Continua manualmente.
+AI unavailable. You can still save the record manually.|IA no disponible. Puedes guardar el registro manualmente.|IA indisponível. Podes guardar o registo manualmente.
+Suggested:|Sugerencia:|Sugestão:
+Add it only if correct.|Añádela solo si es correcta.|Adiciona-a apenas se estiver correta.
+No confident common-object tag. Enter the description yourself.|No se ha reconocido ningún objeto con suficiente certeza. Introduce la descripción.|Não foi possível reconhecer um objeto com confiança. Introduz a descrição.
+Complete description, location, team and next action.|Completa la descripción, la ubicación, el equipo y el siguiente paso.|Preenche a descrição, o local, a equipa e o próximo passo.
+Sample records are already present.|Ya hay registros de ejemplo.|Já existem registos de exemplo.
+Three sample records added.|Se añadieron tres registros de ejemplo.|Foram adicionados três registos de exemplo.
+Remove sample records only?|¿Eliminar solo los registros de ejemplo?|Apagar apenas os registos de exemplo?
+Sample records removed.|Registros de ejemplo eliminados.|Registos de exemplo apagados.
+No new records in this backup. Nothing was changed.|No hay registros nuevos en esta copia. No se ha cambiado nada.|Não há registos novos nesta cópia. Nada foi alterado.
+Restore rejected: invalid, oversized, duplicate or unsupported backup. Nothing was changed.|Restauración rechazada: copia inválida, demasiado grande, duplicada o incompatible. No se ha cambiado nada.|Restauro rejeitado: cópia inválida, demasiado grande, duplicada ou incompatível. Nada foi alterado.
+No new records. Nothing was changed.|No hay registros nuevos. No se ha cambiado nada.|Não há registos novos. Nada foi alterado.
+Local records could not be read. Saving is disabled; preserve the browser data before troubleshooting.|No se pudieron leer los registros. Se ha deshabilitado el guardado; conserva los datos del navegador.|Não foi possível ler os registos. A gravação está desativada; preserva os dados do navegador.
+Saving is disabled because local records could not be loaded.|No se puede guardar porque no se pudieron cargar los registros.|Não é possível guardar porque não foi possível carregar os registos.
+Not saved: browser storage is unavailable or the pilot's 500-record limit was reached.|No se ha guardado: almacenamiento no disponible o límite de 500 registros alcanzado.|Não foi guardado: armazenamento indisponível ou limite de 500 registos atingido.
+Local records may have changed; reload before adding new records.|Es posible que hayan cambiado los registros. Recarga antes de añadir otros.|Os registos podem ter mudado. Recarrega antes de adicionar outros.
+Saved|Guardado|Guardado
+Restored|Restaurados|Restaurados
+new record(s).|registros nuevos.|registos novos.
+already present and will be skipped. Existing records will not be overwritten.|ya existen y se omitirán. No se sobrescribirán los registros existentes.|já existem e serão ignorados. Os registos existentes não serão substituídos.
+record|registro|registo
+records|registros|registos
+possible matches|posibles coincidencias|possíveis correspondências
+Workspace|Espacio de trabajo|Área de trabalho
+Queue summary|Resumen de la cola|Resumo da fila
+SECTOR PLAYBOOK|CASOS DE USO|CASOS DE UTILIZAÇÃO
+From “who has it?” to “here’s what’s next.”|De «¿quién lo tiene?» a «esto es lo que toca hacer».|De «quem tem isto?» a «é isto que falta fazer».
+For desks still juggling a binder, spreadsheet and group chat. Illustrative workflows, not customer case studies.|Para equipos que aún usan archivadores, hojas de cálculo y chats. Son ejemplos de uso, no casos de clientes.|Para equipas que ainda usam dossiers, folhas de cálculo e conversas de grupo. São exemplos de utilização, não casos de clientes.
+Isometric overview of Next Shift: photo capture, staff confirmation, handover and resolution|Vista isométrica: captura, confirmación, relevo y resolución|Visão isométrica: captura, confirmação, passagem de turno e resolução
+Privacy & support|Privacidad y ayuda|Privacidade e apoio
+`;
+const table = Object.fromEntries(pairs.trim().split("\n").map(row=>{const [key,es,pt]=row.split("|");return [key,[es,pt]];}));
+const extra = window.nsSectors || {};
+Object.assign(table,extra);
+let lang="en";try{const x=localStorage.getItem("nextshift.language");if(["en","es","pt-PT"].includes(x))lang=x;}catch{}
+const L=s=>lang==="en"||!table[s]?s:table[s][lang==="es"?0:1]||s;
+const originals=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let n=walker.nextNode();n;n=walker.nextNode()){
+ if(!n.nodeValue.trim()||n.parentElement.closest('script, [translate="no"]'))continue;
+ originals.push([n,n.nodeValue]);
+}
+const attributes=[];
+for(const e of document.querySelectorAll("[placeholder],[aria-label],[alt]")) for(const name of ["placeholder","aria-label","alt"]) if(e.hasAttribute(name)) attributes.push([e,name,e.getAttribute(name)]);
+function translate(){
+ document.documentElement.lang=lang;
+ for(const [n,s] of originals)n.nodeValue=s.replace(/\S(?:[\s\S]*\S)?/,v=>L(v));
+ for(const [e,k,v] of attributes)e.setAttribute(k,L(v));
+ const overview=document.querySelector(".overview");
+ overview.src=lang==="en"?"overview.svg":lang==="es"?"overview-es.svg":"overview-pt.svg";
+}
+const pick=document.getElementById("locale");pick.value=lang;
+pick.addEventListener("change",()=>{lang=pick.value;try{localStorage.setItem("nextshift.language",lang)}catch{}translate();document.dispatchEvent(new Event("ns:locale"));});
+window.nsL=L;window.nsLanguage=()=>lang;translate();
+})();

@@ -1,0 +1,50 @@
+name: Verify and publish Next Shift
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python prep_test_assets.py /tmp/next-shift-test
+      - name: Run browser acceptance and offline tests
+        run: |
+          python -m http.server 8760 --bind 127.0.0.1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          DR_URL=http://127.0.0.1:8760/ FR_TEST_ASSETS=/tmp/next-shift-test FR_TEST_PHOTO=/tmp/next-shift-test/coffee.png python test_smoke.py
+          DR_URL=http://127.0.0.1:8760/ python test_pwa.py
+      - name: Stage static release
+        run: |
+          mkdir -p dist
+          cp index.html app.js locale.js sectors.js style.css overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

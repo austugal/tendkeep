@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://storage.googleapis.com; img-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#0b141f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Next Shift · Shift operations</title><link rel="stylesheet" href="style.css"><script defer src="sectors.js"></script><script defer src="locale.js"></script><script defer src="app.js"></script></head>
+<body><main>
+<header class="brand"><div><span class="eyebrow">NEXT SHIFT / OPERATIONS DESK</span><h1>The next shift shouldn’t have to guess.</h1><p>Find the guest’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.</p></div><div class="brand-actions"><label class="locale-label">Language<select id="locale"><option value="en" translate="no">English</option><option value="es" translate="no">Español</option><option value="pt-PT" translate="no">Português (Portugal)</option></select></label><span class="local">● One shared browser · no cloud account</span><button id="samples">Try a sample handover</button></div></header>
+<img src="overview.svg" class="overview" alt="Isometric overview of Next Shift: photo capture, staff confirmation, handover and resolution">
+<nav aria-label="Workspace"><button id="desk-tab" aria-pressed="true">Operations desk</button><button id="sectors-tab" aria-pressed="false">Where it fits</button></nav>
+<section id="desk">
+<div class="quickstart" aria-label="How it works">
+<article><b aria-hidden="true">01</b><div><h2>Log it</h2><p>Choose an item, a repair or a loan. Say where it is.</p></div></article>
+<article><b aria-hidden="true">02</b><div><h2>Hand it over</h2><p>Give the next shift a responsible team and a next step.</p></div></article>
+<article><b aria-hidden="true">03</b><div><h2>Close the loop</h2><p>Check what happened before recording a return or resolution.</p></div></article>
+</div>
+<div class="metrics" aria-label="Queue summary"><div><small>ACTIVE</small><strong id="active-count">0</strong></div><div><small>DUE / OVERDUE</small><strong id="due-count">0</strong></div><div><small>RESOLVED</small><strong id="closed-count">0</strong></div></div>
+<div class="workspace"><section class="pane" aria-labelledby="create-heading">
+<span class="eyebrow">01 / CAPTURE</span><h2 id="create-heading">New record</h2>
+<form id="capture"><label>Workflow<select id="type"><option value="found">Found item</option><option value="inquiry">Lost-item inquiry</option><option value="repair">Maintenance</option><option value="loan">Equipment loan</option></select></label>
+<label class="check" id="sensitive-label"><input type="checkbox" id="sensitive">Restricted item: no photo or identifying details</label>
+<label>Short description<input id="title" maxlength="90" required placeholder="Black USB-C charger"></label>
+<label>Search details <small class="optional">optional</small><input id="tags" maxlength="160" placeholder="braided cable, Samsung"></label>
+<label id="location-label"><span id="location-text">Storage location</span><input id="location" maxlength="75" required placeholder="Secure cabinet · bin B04"></label>
+<label>Responsible team<input id="team" maxlength="45" required placeholder="Front desk"></label>
+<label>Next action<input id="action" maxlength="110" required placeholder="Verify claimant before release"></label>
+<label>Follow-up due <small class="optional">optional</small><input id="due" type="datetime-local"></label>
+<div id="photo-fields"><label>Item photo <small class="optional">optional, not saved</small><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="preview" alt="Temporary item photo" hidden><div class="actions"><button type="button" id="suggest" disabled>Suggest object tag</button><button type="button" id="apply" hidden>Use suggested tag</button></div><small id="vision-state" role="status">Works for common objects only. Add specific details yourself.</small></div>
+<button class="primary" type="submit">Save confirmed record</button></form>
+</section>
+<section class="pane" aria-labelledby="queue-heading"><span class="eyebrow">02 / HANDOVER</span><h2 id="queue-heading">Shift queue</h2><a href="#create-heading" class="new-shortcut">Log something new ↑</a><p class="hint">Search the details staff confirmed. A match is a lead, not proof of ownership.</p>
+<label>Search records<input id="search" type="search" placeholder="Try black charger braided cable"></label>
+<div class="filter"><label>Type<select id="kind"><option value="all">All workflows</option><option value="found">Found item</option><option value="inquiry">Lost-item inquiry</option><option value="repair">Maintenance</option><option value="loan">Loans</option></select></label><label>Show<select id="show"><option value="active">Active</option><option value="closed">Resolved</option><option value="all">All records</option></select></label></div>
+<p id="results-summary" class="hint" aria-live="polite"></p><div id="results"></div>
+<div class="actions export"><button id="export">Preview handover export</button><button id="backup">Download backup</button><button id="purge">Clear demo records</button><label class="restore-label">Restore records<input id="restore" type="file" accept=".json,application/json"></label></div>
+</section></div></section>
+<section id="sectors" hidden>
+<span class="eyebrow">SECTOR PLAYBOOK</span><h2>From “who has it?” to “here’s what’s next.”</h2><p>For desks still juggling a binder, spreadsheet and group chat. Illustrative workflows, not customer case studies.</p>
+<div class="sectors">
+<article><span>01 / HOTEL</span><h3>The charger at reception</h3><p>Housekeeping logs a charger in bin B04. Reception finds it by description, verifies the claim and records the return.</p><small>Result: fewer calls between shifts.</small></article>
+<article><span>02 / MAINTENANCE</span><h3>The hinge that keeps sticking</h3><p>A property team adds a location and assigns the repair. The next shift sees it is still open, not assumed fixed.</p><small>Result: a named team and next step.</small></article>
+<article><span>03 / RENTALS</span><h3>The kit with a missing cable</h3><p>A rental desk checks the contents against its own list and leaves the return open if an accessory is missing.</p><small>Result: incomplete returns stay visible.</small></article>
+<article><span>04 / VENUES</span><h3>The headphones after a show</h3><p>Event staff log the headphones and where they were stored. The office team searches by description after the crew leaves.</p><small>Result: less time checking storage boxes.</small></article>
+<article><span>05 / OFFICE & IT</span><h3>The borrowed presentation kit</h3><p>IT logs a demo kit and a due time using a ticket reference, not a person’s name. The next team can follow up.</p><small>Result: fewer duplicate purchases.</small></article>
+<article><span>06 / PROPERTY SERVICES</span><h3>The unresolved turnover repair</h3><p>A cleaner flags a damaged fitting, gives its exact location and routes it to the maintenance team for inspection.</p><small>Result: structured handover, not another chat thread.</small></article>
+<article><span>07 / GYMS &amp; LEISURE</span><h3>The keys from the locker room</h3><p>The opening team knows which secure cabinet to check. Staff ask for a distinguishing detail before recording release.</p><small>Result: no public list of valuable finds.</small></article>
+<article><span>08 / CAMPUSES &amp; LIBRARIES</span><h3>The calculator due at closing</h3><p>The afternoon counter checks a calculator out against a loan reference. Evening staff see when to follow up.</p><small>Result: overdue equipment stays visible.</small></article>
+<article><span>09 / MUSEUMS &amp; ATTRACTIONS</span><h3>The borrowed accessibility headset</h3><p>Visitor services records the unit and return shelf. If the kit is incomplete, staff leave it open and assign the next check.</p><small>Result: the next visitor isn't handed an incomplete kit.</small></article>
+<article><span>10 / COWORKING</span><h3>The adapter borrowed for a meeting</h3><p>Reception records when the adapter is due back and where it belongs. The next booking starts with a working room instead of a search.</p><small>Result: less time chasing small items.</small></article>
+</div></section>
+<dialog id="restore-review"><h2>Review restore</h2><p id="restore-detail"></p><div class="actions"><button id="apply-restore" class="primary">Add new records</button><button id="cancel-restore">Cancel</button></div></dialog>
+<dialog id="detail"><div id="detail-content"></div></dialog><dialog id="handover"><h2>Review handover export</h2><p>This file contains active records, without photos or history. Check all text for personal information before sending it anywhere.</p><pre id="payload"></pre><div class="actions"><button id="download" class="primary">Download handover JSON</button><button id="close-handover">Cancel</button></div></dialog>
+<p id="status" role="status" class="toast"></p>
+<footer>Use one managed browser profile and back up the log. This is not a shared cloud system or an authoritative record. No guest names, room-linked identities, credentials, IDs or payment details. <a href="privacy.html">Privacy &amp; support</a> · <a href="https://github.com/austugal/next-shift" translate="no">GitHub · MIT</a></footer></main></body></html>
