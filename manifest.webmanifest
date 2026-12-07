@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Next Shift",
-  "short_name": "Next Shift",
+  "name": "TendKeep",
+  "short_name": "TendKeep",
   "description": "A shared-desk handover log for lost property, repairs, and equipment loans.",
   "lang": "en",
   "start_url": "./",

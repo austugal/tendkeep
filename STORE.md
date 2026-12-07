@@ -1,8 +1,8 @@
 # Microsoft Store preparation
-Next Shift is a PWA. The hosted app provides a linked manifest with a standalone display, scoped start URL, and 192- and 512-pixel PNG icons, including a maskable icon. The installed browser app can work offline after its first successful load for manual capture, searching and handover export; optional model acquisition is online.
+TendKeep is a PWA. The hosted app provides a linked manifest with a standalone display, scoped start URL, and 192- and 512-pixel PNG icons, including a maskable icon. The installed browser app can work offline after its first successful load for manual capture, searching and handover export; optional model acquisition is online.
 
 ## Suggested listing
-- **Title:** Next Shift (subject to Partner Center reservation).
+- **Title:** TendKeep (subject to Partner Center reservation).
 - **Short description:** A local handover desk for lost property, repairs, and equipment loans.
 - **Description:** Give the next shift a clear record of what was found, what still needs repair, and what should come back. Find records by description, assign the next action, and review returns before closing them. English, Spanish and Portuguese (Portugal).
 - [Privacy](https://austugal.github.io/next-shift/privacy.html) · [Support](https://github.com/austugal/next-shift/issues). Store listing should describe single-device scope clearly and use real desktop screenshots at 1366×768 or larger. Do not include real records or guest details.

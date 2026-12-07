@@ -1,7 +1,7 @@
-# Next Shift
-![Isometric Next Shift operations blueprint](overview.svg)
+# TendKeep
+![Isometric TendKeep operations blueprint](overview.svg)
 
-**Next shift starts here.** The shared-desk log for found items, unfinished repairs and borrowed gear. Designed for one staff workstation at a stable URL. No cloud account required. Open `index.html` in desktop Chrome/Edge (or serve this folder over HTTP for a consistent browser origin). Select **Try a sample handover**. Search `black charger braided`, open the likely match, and use the explicit verification step to record a return.
+**Found items. Open repairs. Borrowed gear. Taken care of.** The shared-desk log for found items, unfinished repairs and borrowed gear. Designed for one staff workstation at a stable URL. No cloud account required. Open `index.html` in desktop Chrome/Edge (or serve this folder over HTTP for a consistent browser origin). Select **Try a sample handover**. Search `black charger braided`, open the likely match, and use the explicit verification step to record a return.
 
 ## Real situations
 - **Hotel lost and found:** find a charger by the description a guest gives, see its cabinet bin, and record a verified return.
@@ -30,7 +30,7 @@ Install Python Playwright, install Chromium with Playwright, then run `python pr
 See the [deployment and recovery runbook](DEPLOY.md). The single-desk release is separate from any future multi-device version.
 
 ## Public demo, privacy and license
-[Open Next Shift](https://austugal.github.io/next-shift/). Use the language switch for English, Español or Português (Portugal), then choose **Try a sample handover**. The public demo is for fictional data only and retains data only in the browser tab session. For an operational workstation, self-host on an access-limited dedicated HTTPS origin. [Privacy and support](https://austugal.github.io/next-shift/privacy.html).
+[Open TendKeep](https://austugal.github.io/next-shift/). Use the language switch for English, Español or Português (Portugal), then choose **Try a sample handover**. The public demo is for fictional data only and retains data only in the browser tab session. For an operational workstation, self-host on an access-limited dedicated HTTPS origin. [Privacy and support](https://austugal.github.io/next-shift/privacy.html).
 
 The app shell is available offline after a successful first load if the browser retains its cache. Photo suggestions require internet to acquire upstream assets. The two JavaScript dependencies have subresource integrity checks; the externally hosted model weights do not. If vendor isolation is required, use manual intake or serve a vetted model copy yourself. This repository’s code and graphics are MIT-licensed. Third-party code and model assets retain their upstream terms; they are not redistributed here.
 

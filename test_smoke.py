@@ -23,7 +23,7 @@ with sync_playwright() as pw:
         p.route("http://**/*",lambda r:r.continue_() if dr_url and urlparse(r.request.url).netloc==urlparse(dr_url).netloc else route(r))
         entry=dr_url or Path(os.environ.get("DR_APP",here/"index.html")).resolve().as_uri()
         p.goto(entry)
-        assert p.title().startswith("Next Shift")
+        assert p.title().startswith("TendKeep")
         assert not egress, egress
         assert p.locator(".overview").evaluate("(e)=>e.naturalWidth")>0
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")

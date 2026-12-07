@@ -1,4 +1,4 @@
-name: Verify and publish Next Shift
+name: Verify and publish TendKeep
 on:
   push:
     branches: [main]

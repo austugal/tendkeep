@@ -181,14 +181,14 @@ $("export").onclick=()=>{
 };
 $("download").onclick=()=>{
  const url=URL.createObjectURL(new Blob([exportText],{type:"application/json"})),a=document.createElement("a");
- a.href=url;a.download="next-shift-handover.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);$("handover").close();
+ a.href=url;a.download="TendKeep-handover.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);$("handover").close();
 };
 $("close-handover").onclick=()=>$("handover").close();
 function downloadJSON(name,data){
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");
  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
-$("backup").onclick=()=>downloadJSON("next-shift-backup.json",{schema_version:"1.0",type:"deskrelay_backup",created_at:now(),records:records.filter(r=>!r.demo)});
+$("backup").onclick=()=>downloadJSON("TendKeep-backup.json",{schema_version:"1.0",type:"deskrelay_backup",created_at:now(),records:records.filter(r=>!r.demo)});
 const dateOK=x=>typeof x==="string"&&x.length<=32&&Number.isFinite(Date.parse(x));
 const line=(x,n,required=false)=>typeof x==="string"&&x.length<=n&&(!required||!!x.trim());
 function restoreRecord(r){

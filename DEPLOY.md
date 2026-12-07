@@ -1,4 +1,4 @@
-# Next Shift | rollout checklist
+# TendKeep | rollout checklist
 **Supported deployment:** one managed, staff-only workstation running a modern Chromium browser at a stable HTTPS origin controlled by the operator. Local smoke can use HTTP loopback. Keep the same hostname and managed browser profile between releases; don't use private browsing, a rotating URL, one page per shift, or local files as the operational deployment. Restrict workstation and site access using your existing controls. The app itself has no login or multi-user sync. Do not collect customer names, contacts, room-linked identities, card or identity document data in the app.
 
 ## Deploy

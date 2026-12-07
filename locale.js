@@ -1,7 +1,7 @@
 "use strict";
 (() => {
 const pairs = `Language|Idioma|Idioma
-The next shift shouldn’t have to guess.|El siguiente turno no debería tener que adivinar.|O turno seguinte não devia ter de adivinhar.
+Found items. Open repairs. Borrowed gear. Taken care of.|Objetos encontrados. Reparaciones pendientes. Material prestado. Todo bajo control.|Objetos encontrados. Reparações pendentes. Material emprestado. Tudo tratado.
 Find the guest’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.|Encuentra el cargador, sigue la reparación pendiente y recupera el equipo prestado. Deja claros la ubicación, el equipo responsable y el siguiente paso.|Encontra o carregador, acompanha a reparação pendente e recupera o equipamento emprestado. Regista a localização, a equipa responsável e o próximo passo.
 ● One shared browser · no cloud account|● Un navegador compartido · sin cuenta en la nube|● Um navegador partilhado · sem conta na nuvem
 Try a sample handover|Probar un relevo de ejemplo|Experimentar uma passagem de turno
@@ -153,7 +153,7 @@ Queue summary|Resumen de la cola|Resumo da fila
 SECTOR PLAYBOOK|CASOS DE USO|CASOS DE UTILIZAÇÃO
 From “who has it?” to “here’s what’s next.”|De «¿quién lo tiene?» a «esto es lo que toca hacer».|De «quem tem isto?» a «é isto que falta fazer».
 For desks still juggling a binder, spreadsheet and group chat. Illustrative workflows, not customer case studies.|Para equipos que aún usan archivadores, hojas de cálculo y chats. Son ejemplos de uso, no casos de clientes.|Para equipas que ainda usam dossiers, folhas de cálculo e conversas de grupo. São exemplos de utilização, não casos de clientes.
-Isometric overview of Next Shift: photo capture, staff confirmation, handover and resolution|Vista isométrica: captura, confirmación, relevo y resolución|Visão isométrica: captura, confirmação, passagem de turno e resolução
+Isometric overview of TendKeep: photo capture, staff confirmation, handover and resolution|Vista isométrica: captura, confirmación, relevo y resolución|Visão isométrica: captura, confirmação, passagem de turno e resolução
 Privacy & support|Privacidad y ayuda|Privacidade e apoio
 `;
 const table = Object.fromEntries(pairs.trim().split("\n").map(row=>{const [key,es,pt]=row.split("|");return [key,[es,pt]];}));

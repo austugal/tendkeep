@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="535" viewBox="0 0 1080 535" role="img" aria-labelledby="title desc">
-<title id="title">Next Shift operating blueprint</title>
+<title id="title">TendKeep operating blueprint</title>
 <desc id="desc">Isometric operations blueprint. A photo and details become a staff-confirmed queue record. Lost property, maintenance and loans have separate lanes. The next shift follows up and closes records. Staff can preview a handover export.</desc>
 <defs>
  <radialGradient id="background" cx=".49" cy=".56" r=".72"><stop stop-color="#203a57"/><stop offset="1" stop-color="#080f21"/></radialGradient>
@@ -16,7 +16,7 @@
 </style>
 <rect width="1080" height="535" rx="24" fill="url(#background)"/><rect x="1" y="1" width="1078" height="533" rx="23" fill="url(#grid)" stroke="#4d698c"/>
 <path d="M27 27h22m-22 0v22m1026-22h-22m22 0v22M27 508h22m-22 0v-22m1026 22h-22m22 0v-22" fill="none" stroke="#93b4dd" opacity=".56"/>
-<text x="54" y="55" class="mono">NEXT SHIFT // OPERATIONS BLUEPRINT</text>
+<text x="54" y="55" class="mono">TENDKEEP // OPERATIONS BLUEPRINT</text>
 <text x="51" y="99" style="font:760 42px system-ui;fill:#f4f8ff;letter-spacing:-1.3px">The handover hub</text>
 <text x="54" y="125" class="sub">A verified record, a next owner, a clear way to close it.</text>
 <rect x="823" y="49" width="201" height="43" rx="21" fill="#163649" stroke="#538c9f"/><circle cx="847" cy="70" r="4" fill="#6ef0e5" class="core-light"/><text x="863" y="75" class="mono">STAFF IN CONTROL</text>
