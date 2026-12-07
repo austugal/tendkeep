@@ -272,7 +272,12 @@ function tab(desk){
 }
 reducedMotion.addEventListener("change",()=>{if(reducedMotion.matches)viewMotion?.cancel()});
 $("desk-tab").onclick=()=>tab(true);$("sectors-tab").onclick=()=>tab(false);
-$("cover-desk").onclick=()=>{tab(true);$("desk-tab").focus({preventScroll:true});};
+$("cover-desk").onclick=event=>{
+ event.preventDefault();
+ tab(true);
+ $("workspace-top").scrollIntoView({block:"start",behavior:reducedMotion.matches?"instant":"smooth"});
+ $("desk-tab").focus({preventScroll:true});
+};
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){try{records=read();render();if($("detail").open)$("detail").close();if($("handover").open)$("handover").close();}catch{say("Local records may have changed; reload before adding new records.")}}});
 document.addEventListener("ns:locale",()=>{if($("detail").open)$("detail").close();if($("handover").open)$("handover").close();if($("restore-review").open)$("restore-review").close();if($("queue-report").open)$("queue-report").close();clearPhoto();syncForm();render();});
 setInterval(render,30000);syncForm();render();

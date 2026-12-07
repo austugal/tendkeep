@@ -17,6 +17,8 @@ with sync_playwright() as pw:
         assert p.locator(".overview").is_hidden()
         assert p.locator('[data-hero-case="2"]').bounding_box()["y"] < 630
         assert p.locator(".cover-poster").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(215, 238, 134)"
+        p.locator("#cover-desk").click()
+        assert p.locator("#desk-tab").evaluate("(e)=>document.activeElement===e")
         p.locator("#samples").click()
         for code, heading, selector, query, result in [
             ("es","Mesa de operaciones","Dónde encaja","cargador negro","Cargador USB-C negro"),
