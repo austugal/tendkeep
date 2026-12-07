@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"TendKeep Launcher","version":"0.1.0","description":"Open TendKeep in a normal browser tab. No website or device permissions.","action":{"default_title":"Open TendKeep","default_popup":"popup.html","default_icon":{"192":"icon.png"}}}

@@ -61,17 +61,9 @@ with sync_playwright() as pw:
             p.get_by_role("button",name="Download report",exact=True).click()
         report=downloaded.value.path().read_text(encoding="utf-8-sig")
         assert "Chargers and cables" in report and "Black adapter" not in report and "Phones" not in report
-        p.locator("#title").fill("SHOULD NOT BE SAVED")
-        p.locator("#tags").fill("SHOULD NOT BE SAVED")
-        p.locator("#category").select_option("id")
-        assert p.locator("#photo-fields").is_hidden()
-        assert p.locator("#title").is_disabled() and p.locator("#action").is_disabled()
-        for key,val in {"location":"Restricted box","team":"Desk"}.items():
-            p.locator("#"+key).fill(val)
-        p.get_by_role("button",name="Save confirmed record").click()
-        p.locator("#category-filter").select_option("id")
-        assert p.get_by_text("Restricted identity document",exact=True).is_visible()
-        assert "SHOULD NOT BE SAVED" not in p.locator("#results").inner_text()
+        assert p.locator('#category option[value="id"]').count()==0
+        assert p.locator('#category-filter option[value="id"]').count()==0
+        assert p.get_by_text("Do not log or photograph identity documents here.",exact=False).is_visible()
         p.locator("#category-filter").select_option("all")
         p.locator("#photo").set_input_files(fixture(p,"Unmarked phone — no model label"))
         p.get_by_text("No reliable exact model.",exact=False).wait_for(timeout=42000)

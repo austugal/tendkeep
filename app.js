@@ -108,7 +108,7 @@ function details(id){
  if(!$("detail").open)$("detail").showModal();
 }
 function clearPhoto(){
- window.tendCamera?.reset();
+ window.tendCamera?.reset();window.tendCatalog?.reset();
  photoVersion++;proposal="";proposalCategory="";if(photoUrl)URL.revokeObjectURL(photoUrl);
  photoUrl="";$("preview").removeAttribute("src");$("preview").hidden=true;$("photo").value="";
  $("apply").hidden=true;$("suggest").disabled=true;
@@ -116,19 +116,15 @@ function clearPhoto(){
 }
 function syncForm(){
  const type=$("type").value,t=typeInfo[type],category=$("category");
- category.querySelector('[value="id"]').disabled=type!=="found";
- if(type==="repair"||(type!=="found"&&category.value==="id"))category.value="";
+ if(type==="repair"||category.value==="id")category.value="";
  $("category-wrap").hidden=type==="repair";
- const isID=type==="found"&&category.value==="id", restricted=type==="found"&&($("sensitive").checked||isID);
- $("id-guidance").hidden=!isID;$("sensitive-label").hidden=type!=="found"||isID;
+ const restricted=type==="found"&&$("sensitive").checked;
+ $("id-guidance").hidden=type!=="found";$("sensitive-label").hidden=type!=="found";
  $("photo-fields").hidden=restricted||type==="inquiry";
  if(restricted||type==="inquiry")clearPhoto();
  $("location-text").textContent=L(t.loc);$("location").placeholder=L(t.ph);$("title").placeholder=L(t.example);
  $("tags").disabled=restricted;$("title").disabled=restricted;
- $("action").disabled=isID;
- if(isID){$("title").value="";$("action").value=L(idAction);}
- else if($("action").value===L(idAction))$("action").value="";
- if(restricted){$("tags").value="";$("title").placeholder=L(isID?idTitle:"Restricted item");}
+ if(restricted){$("tags").value="";$("title").placeholder=L("Restricted item");}
 }
 $("type").onchange=syncForm;$("sensitive").onchange=syncForm;$("category").onchange=syncForm;
 window.tendSuggestCategory=k=>{
@@ -156,12 +152,12 @@ async function loadModel(){
  try{return await Promise.race([window.cocoSsd.load({base:"lite_mobilenet_v2",modelUrl:"https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json"}),
  new Promise((_,no)=>{timeout=setTimeout(()=>no(Error("Model load timeout")),30000)})]);}finally{clearTimeout(timeout)}
 }
+window.tendObjectModel=()=>modelPromise??=loadModel().catch(e=>{modelPromise=null;throw e;});
 $("suggest").onclick=async()=>{
  if(!photoUrl)return;const version=photoVersion;
  $("suggest").disabled=true;$("apply").hidden=true;proposal="";$("vision-state").textContent=L("Checking photo locally…");
  try{
-  modelPromise??=loadModel().catch(e=>{modelPromise=null;throw e;});
-  const m=await modelPromise;if(version!==photoVersion)return;
+  const m=await window.tendObjectModel();if(version!==photoVersion)return;
   const image=$("preview"), c=document.createElement("canvas"), ratio=Math.min(1,768/Math.max(image.naturalWidth,image.naturalHeight));
   c.width=Math.max(1,Math.round(image.naturalWidth*ratio));c.height=Math.max(1,Math.round(image.naturalHeight*ratio));
   c.getContext("2d").drawImage(image,0,0,c.width,c.height);
@@ -179,7 +175,8 @@ $("suggest").onclick=async()=>{
 $("apply").onclick=()=>{if(!proposal)return;$("tags").value=[$("tags").value.trim(),proposal].filter(Boolean).join(", ").slice(0,160);$("apply").hidden=true;window.tendSuggestCategory(proposalCategory);proposal="";proposalCategory=""};
 $("capture").onsubmit=e=>{
  e.preventDefault();const type=$("type").value,state=typeInfo[type].states[0], at=now();
- const category=$("category").value, isID=type==="found"&&category==="id",restricted=type==="found"&&($("sensitive").checked||isID);const r={type,state,...(category?{category}:{}),id:code(type.toUpperCase()),title:restricted?(isID?idTitle:"Restricted item"):$("title").value.trim(),tags:restricted?"":$("tags").value.trim(),location:$("location").value.trim(),team:$("team").value.trim(),action:isID?idAction:$("action").value.trim(),due:$("due").value?new Date($("due").value).toISOString():"",updated:at};
+ const category=$("category").value;if(category==="id"){say("Identity documents cannot be logged in TendKeep.");return}
+ const restricted=type==="found"&&$("sensitive").checked;const r={type,state,...(category?{category}:{}),id:code(type.toUpperCase()),title:restricted?"Restricted item":$("title").value.trim(),tags:restricted?"":$("tags").value.trim(),location:$("location").value.trim(),team:$("team").value.trim(),action:$("action").value.trim(),due:$("due").value?new Date($("due").value).toISOString():"",updated:at};
  if(!r.title||!r.location||!r.team||!r.action){say("Complete description, location, team and next action.");return}
  r.events=[{at,state,action:r.action,team:r.team}];
  if(save([...records,r] ,L("Saved")+" "+r.id+".")){
@@ -326,15 +323,16 @@ if(document.querySelector('meta[name="tendkeep-shared"][content="enabled"]')){
  stage.onclick=()=>{
   const workflow={found:"Lost property",repair:"Maintenance",loan:"Loan"}[$("type").value];
   if(!workflow){say("Open the shared queue to work with the team.");return}
-  const category=$("category").value, isID=category==="id",restricted=$("type").value==="found"&&($("sensitive").checked||isID);
+  const category=$("category").value;if(category==="id"){say("Identity documents cannot be logged in TendKeep.");return}
+  const restricted=$("type").value==="found"&&$("sensitive").checked;
   const tags=$("tags").value.trim(), model=window.tendCamera?.confirmedModel();
   const modelInTags=model&&tags.split(",").some(tag=>tag.trim()===model);
   const title=$("title").value.trim();
-  const summary=restricted?L(isID?idTitle:"Restricted item"):(modelInTags
+  const summary=restricted?L("Restricted item"):(modelInTags
    ?[model,title,tags.split(",").map(tag=>tag.trim()).filter(tag=>tag!==model).join(", ")].filter(Boolean).join(" · ")
    :[title,tags].filter(Boolean).join(" · "));
   if(!summary){say("Add a short description first.");return}
-  const draft={workflow,...(category?{category}:{}),location:$("location").value.trim().slice(0,75),...(!isID?{summary:summary.slice(0,120),next_action:$("action").value.trim().slice(0,110)}:{})};
+  const draft={workflow,...(category?{category}:{}),location:$("location").value.trim().slice(0,75),summary:summary.slice(0,120),next_action:$("action").value.trim().slice(0,110)};
   try{sessionStorage.setItem("tendkeep.team-draft",JSON.stringify(draft));}catch{say("The browser could not prepare a shared draft.");return}
   clearPhoto();
   location.assign("./team/");

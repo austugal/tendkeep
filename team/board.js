@@ -19,14 +19,16 @@ const steps={
 };
 let user=null,csrf="",rows=[],members=[],picked=null,pendingConflict=null,busy=false,polling=false,truncated=false,reporting=false;
 const recordParam=new URL(location.href).searchParams.get("record")||"";
-let linked=null;
+let linked=null, photoBusy=false;
+const photoURLs=new Map();
+const MAX_PHOTO_BYTES=1024*1024;
 function clear(){
   user=null;csrf="";rows=[];members=[];picked=null;pendingConflict=null;truncated=false;linked=null;
   $("records").replaceChildren();$("search").value="";$("category-filter").value="";newForm.reset();editForm.reset();
   editForm.elements.category.disabled=false;privacyFields(newForm);privacyFields(editForm);loginForm.reset();
   for(const id of ["identity","refreshed","record-meta","conflict","record-count","linked-title","linked-meta","linked-note"])set(id,"");
   show("board",false);show("editor",false);show("linked",false);show("draft-notice",false);show("login",true);
-  endPrint();updateReportButtons(0);
+  endPrint();updateReportButtons(0);clearPhoto("linked-photo");resetPhoto();
 }
 async function request(path,method="GET",body=null){
   const headers={Accept:"application/json"};
@@ -44,9 +46,9 @@ async function request(path,method="GET",body=null){
   return data;
 }
 function option(select,text,value){select.append(new Option(text,value));}
-function categoryOptions(select,placeholder){
+function categoryOptions(select,placeholder,includeLegacy=false){
   select.replaceChildren();option(select,placeholder,"");
-  for(const [key,label] of Object.entries(categoryLabels))option(select,label,key);
+  for(const [key,label] of Object.entries(categoryLabels))if(key!=="id"||includeLegacy)option(select,key==="id"?"Legacy restricted":label,key);
 }
 function privacyFields(form){
   const restricted=form.elements.category.value==="id";
@@ -74,13 +76,11 @@ function parseDraft(){
     if(!["Lost property","Maintenance","Loan"].includes(draft.workflow))return;
     const valid=(str,n)=>typeof str==="string"&&str.length<=n&&!/[\x00-\x1f]/.test(str);
     const category=draft.category??"";
-    if(typeof category!=="string"||!validCategory(category)||!valid(draft.location,80))return;
-    if(category!=="id"&&(!valid(draft.summary,120)||!valid(draft.next_action??"",180)))return;
+    if(typeof category!=="string"||!validCategory(category)||category==="id"||!valid(draft.location,80))return;
+    if(!valid(draft.summary,120)||!valid(draft.next_action??"",180))return;
     newForm.elements.workflow.value=draft.workflow;newForm.elements.category.value=category;
     privacyFields(newForm);
-    if(category!=="id"){
-      newForm.elements.title.value=draft.summary;newForm.elements.next_action.value=draft.next_action??"";
-    }
+    newForm.elements.title.value=draft.summary;newForm.elements.next_action.value=draft.next_action??"";
     newForm.elements.location.value=draft.location;
     show("draft-notice",true);
   }catch{}
@@ -98,18 +98,21 @@ async function loadLink(){
   try{
     const reply=await request("records/"+recordParam);
     if(!user||csrf!==token)return;
+    if(linked?.revision!==reply.record.revision)clearPhoto("linked-photo");
     linked=reply.record;
     set("linked-title",linked.title);
     set("linked-meta",linked.workflow+(linked.category?" · "+categoryLabels[linked.category]:"")+" · "+linked.state+" · "+linked.location+" · "+(linked.assignee||"Unassigned"));
     set("linked-note",linked.next_action);
     show("linked-edit",!closed.has(linked.state));
+    show("linked-photo-load",linked.category!=="id");
+    if(linked.category==="id")clearPhoto("linked-photo");
   }catch(err){
     if(user&&csrf===token)unavailableLink();
   }
 }
 function unavailableLink(){
   linked=null;set("linked-title","Record unavailable");set("linked-meta","It may have expired, or your account may not have access.");
-  set("linked-note","");show("linked-edit",false);
+  set("linked-note","");show("linked-edit",false);show("linked-photo-load",false);clearPhoto("linked-photo");
 }
 $("linked-edit").onclick=()=>{if(linked)beginEdit(linked,true)};
 async function copyLink(id){
@@ -227,6 +230,7 @@ async function refresh(){
     const data=await request("records");
     if(!user||csrf!==sessionId)return;
     rows=data.records;members=data.members;truncated=data.truncated;
+    if(picked&&!rows.some(r=>r.id===picked.id&&r.revision===picked.revision))clearPhoto("record-photo");
     choices(newForm.elements.assignee,newForm.elements.assignee.value);
     set("refreshed","Last refreshed "+new Date().toLocaleTimeString());
     render();
@@ -236,7 +240,7 @@ async function refresh(){
   }finally{polling=false}
 }
 function endEdit(){
-  picked=null;pendingConflict=null;editForm.reset();show("editor",false);show("conflict",false);show("reload-record",false);
+  picked=null;pendingConflict=null;editForm.reset();resetPhoto();show("editor",false);show("conflict",false);show("reload-record",false);
 }
 function transition(){
   const state=editForm.elements.state.value;
@@ -246,20 +250,101 @@ function transition(){
   editForm.elements.confirmed.checked=false;show("confirm-container",closed.has(state));set("confirm-copy",detail);
 }
 function beginEdit(record,focus){
+  if(photoBusy){tell("Wait for the photo operation to finish.");return;}
   if(picked&&record.id!==picked.id){tell("Save or cancel the open edit before selecting another record.");return;}
   if(picked&&focus){tell("This record is already open for editing.");return;}
   if(closed.has(record.state)){endEdit();tell("This record is already closed.");return;}
   picked=record;pendingConflict=null;show("editor",true);show("conflict",false);show("reload-record",false);
   $("save-edit").disabled=false;
+  categoryOptions(editForm.elements.category,"No category",record.category==="id");
   editForm.elements.category.value=record.category??"";
   editForm.elements.category.disabled=record.category==="id";
   privacyFields(editForm);
   for(const name of ["title","location","next_action","due"])editForm.elements[name].value=record[name]??"";
   choices(editForm.elements.assignee,record.assignee);
   const states=editForm.elements.state;states.replaceChildren();for(const t of [record.state,...(steps[record.state]||[])])option(states,t,t);
-  set("record-meta","Created by "+record.owner+" · Last changed by "+record.updated_by+" · Revision "+record.revision);
+  paintMeta(record);resetPhoto();show("photo-controls",record.category!=="id");
   transition();if(focus)editForm.elements.title.focus();
 }
+function paintMeta(record){
+  set("record-meta","Created by "+record.owner+" · Last changed by "+record.updated_by+" · Revision "+record.revision);
+}
+function clearPhoto(id){
+  if(photoURLs.has(id))URL.revokeObjectURL(photoURLs.get(id));
+  photoURLs.delete(id);$(id).removeAttribute("src");show(id,false);
+}
+function resetPhoto(){
+  clearPhoto("record-photo");$("photo-file").value="";$("photo-confirm").checked=false;
+  show("photo-controls",!!picked&&picked.category!=="id"&&!closed.has(picked.state));
+  lockPhotoButtons();
+}
+function lockPhotoButtons(){
+  for(const id of ["photo-save","photo-load","photo-delete","linked-photo-load"])$(id).disabled=photoBusy||!!pendingConflict;
+}
+function beginConflict(err){
+  pendingConflict=err.record||null;set("conflict",err.message);show("conflict",true);show("reload-record",!!pendingConflict);
+  if(!pendingConflict)tell("Cancel this draft and refresh to load the record.");
+  $("save-edit").disabled=true;lockPhotoButtons();refresh().catch(()=>{});
+}
+async function photoRequest(record,method,body=null){
+  const headers={Accept:method==="GET"?"image/jpeg":"application/json"};
+  if(method!=="GET"){
+    headers["X-CSRF-Token"]=csrf;headers["If-Match"]='"'+record.revision+'"';
+    if(body){
+      headers["Content-Type"]=body.type;
+      headers["X-TendKeep-Photo-Confirmed"]="true";
+    }
+  }
+  let res;
+  try {res=await fetch("/team/api/records/"+record.id+"/photo",{method,headers,cache:"no-store",credentials:"same-origin",body});}
+  catch{throw Error("Could not reach the shared queue. No photo change has been confirmed.");}
+  if(!res.ok){
+    let result={};try{result=await res.json();}catch{}
+    if(res.status===401)clear();
+    const err=Error(result.error||"Photo unavailable.");err.code=res.status;err.record=result.record;throw err;
+  }
+  if(method!=="GET")return res.json();
+  if(res.headers.get("content-type")!=="image/jpeg")throw Error("Unexpected photo format.");
+  return res.blob();
+}
+async function loadPhoto(record,which){
+  if(!record||!user||photoBusy||record.category==="id")return;
+  photoBusy=true;lockPhotoButtons();clearPhoto(which);
+  const marker=csrf;
+  try{
+    const blob=await photoRequest(record,"GET");
+    const now=which==="record-photo"?picked:linked;
+    if(!user||csrf!==marker||now?.id!==record.id||now?.category==="id")return;
+    const url=URL.createObjectURL(blob);photoURLs.set(which,url);$(which).src=url;show(which,true);tell("Staff photo loaded.");
+  }catch(err){tell(err.message);}
+  finally{photoBusy=false;lockPhotoButtons();}
+}
+async function changePhoto(remove){
+  if(!picked||!user||photoBusy||busy||pendingConflict||picked.category==="id"||closed.has(picked.state))return;
+  const file=remove?null:$("photo-file").files[0];
+  if(!remove&&(!file||!$("photo-confirm").checked)){tell("Choose a photo and explicitly confirm staff-only storage.");return;}
+  if(!remove&&(!["image/jpeg","image/png"].includes(file.type)||file.size<1||file.size>MAX_PHOTO_BYTES)){
+    tell("Choose a JPEG or PNG photo up to 1 MiB.");return;
+  }
+  if(remove&&!window.confirm("Remove the saved staff photo from this record?"))return;
+  const current=picked, marker=csrf;
+  photoBusy=true;lockPhotoButtons();$("save-edit").disabled=true;
+  try{
+    const result=await photoRequest(current,remove?"DELETE":"PUT",file);
+    if(!user||csrf!==marker)return;
+    if(picked?.id===current.id){picked=result.record;paintMeta(picked);resetPhoto();}
+    if(linked?.id===current.id){clearPhoto("linked-photo");await loadLink();}
+    tell(remove?"Staff photo removed.":"Staff photo saved. Open it separately to check.");
+    await refresh();
+  }catch(err){if(err.code===409&&picked?.id===current.id)beginConflict(err);else tell(err.message);}
+  finally{photoBusy=false;lockPhotoButtons();$("save-edit").disabled=!!pendingConflict;}
+}
+$("photo-save").onclick=()=>changePhoto(false);
+$("photo-delete").onclick=()=>changePhoto(true);
+$("photo-load").onclick=()=>loadPhoto(picked,"record-photo");
+$("linked-photo-load").onclick=()=>loadPhoto(linked,"linked-photo");
+$("photo-file").onchange=()=>{$("photo-confirm").checked=false;};
+
 loginForm.onsubmit=async e=>{
   e.preventDefault();const button=loginForm.querySelector("button");button.disabled=true;
   try{const response=await request("login","POST",fields(loginForm));loginForm.reset();tell("Signed in.");await start(response);}
@@ -272,9 +357,14 @@ $("signout").onclick=async()=>{
 $("refresh").onclick=()=>refresh().then(loadLink).catch(()=>{});
 categoryOptions(newForm.elements.category,"No category");
 categoryOptions(editForm.elements.category,"No category");
-categoryOptions($("category-filter"),"All categories");
+categoryOptions($("category-filter"),"All categories",true);
 newForm.elements.category.onchange=()=>privacyFields(newForm);
-editForm.elements.category.onchange=()=>privacyFields(editForm);
+editForm.elements.category.onchange=()=>{
+  privacyFields(editForm);
+  if(editForm.elements.category.value==="id"){
+    resetPhoto();show("photo-controls",false);
+  }else if(picked&&picked.category!=="id")show("photo-controls",true);
+};
 $("search").oninput=$("filter").onchange=$("category-filter").onchange=render;
 newForm.onsubmit=async e=>{
   e.preventDefault();if(busy)return;busy=true;const button=newForm.querySelector("button");button.disabled=true;
@@ -283,16 +373,16 @@ newForm.onsubmit=async e=>{
   finally{busy=false;button.disabled=false}
 };
 editForm.elements.state.onchange=transition;
-$("cancel-edit").onclick=endEdit;
+$("cancel-edit").onclick=()=>{if(!photoBusy)endEdit();};
 $("reload-record").onclick=()=>{if(pendingConflict)beginEdit(pendingConflict,false);};
 editForm.onsubmit=async e=>{
-  e.preventDefault();if(busy||!picked||pendingConflict)return;
+  e.preventDefault();if(busy||photoBusy||!picked||pendingConflict)return;
   const input=fields(editForm);input.confirmed=editForm.elements.confirmed.checked;input.revision=picked.revision;
   if(closed.has(input.state)&&!input.confirmed){tell("Confirm the outcome before saving.");return;}
   busy=true;$("save-edit").disabled=true;
   try{await request("records/"+picked.id,"PATCH",input);endEdit();tell("Change saved to shared queue.");await refresh();await loadLink();}
   catch(err){
-    if(err.code===409){pendingConflict=err.record||null;set("conflict",err.message);show("conflict",true);show("reload-record",!!pendingConflict);if(!pendingConflict)tell("Cancel this draft and refresh to load the record.");refresh().catch(()=>{});}
+    if(err.code===409){beginConflict(err);}
     else tell(err.message);
   }finally{busy=false;$("save-edit").disabled=!!pendingConflict;}
 };

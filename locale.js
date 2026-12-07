@@ -46,6 +46,27 @@ shown|mostrados|visíveis
 active|activos|ativos
 overdue|vencidos|em atraso
 The report could not be downloaded.|No se pudo descargar el informe.|Não foi possível descarregar o relatório.
+Compare with reference items|Comparar con objetos de referencia|Comparar com objetos de referência
+Use approved product photos, not photos of customers or identity documents. Reference photos are not kept. The catalogue only stores labels and image fingerprints on this browser.|Usa fotos de productos autorizadas, nunca de clientes ni de documentos de identidad. Las fotos no se guardan. El catálogo solo guarda etiquetas y huellas visuales en este navegador.|Usa fotografias de produtos autorizadas, não de clientes nem de documentos de identificação. As fotografias não são guardadas. O catálogo guarda apenas etiquetas e assinaturas visuais neste navegador.
+Reference label|Etiqueta de referencia|Etiqueta de referência
+Reference photo|Foto de referencia|Fotografia de referência
+Example: blue umbrella|Ejemplo: paraguas azul|Exemplo: guarda-chuva azul
+Add reference|Añadir referencia|Adicionar referência
+Find look-alikes|Buscar similares|Procurar semelhantes
+Manage reference items|Administrar referencias|Gerir referências
+Remove reference|Quitar referencia|Remover referência
+Add a reference label and a JPEG, PNG or WebP under 8 MB.|Añade un nombre y un JPEG, PNG o WebP de menos de 8 MB.|Adiciona um nome e um JPEG, PNG ou WebP com menos de 8 MB.
+Image comparison in progress…|Comparando imágenes…|A comparar imagens…
+Reference saved on this browser.|Referencia guardada en este navegador.|Referência guardada neste navegador.
+This browser could not save the reference.|Este navegador no pudo guardar la referencia.|Este navegador não conseguiu guardar a referência.
+Add at least two reference items to compare.|Añade al menos dos referencias para comparar.|Adiciona pelo menos duas referências para comparar.
+Load a clear item photo first.|Carga primero una foto nítida del objeto.|Carrega primeiro uma fotografia nítida do objeto.
+No useful visual match. Use a label or describe the item yourself.|No se encontró una similitud útil. Lee la etiqueta o describe el objeto.|Não foi encontrada uma semelhança útil. Lê a etiqueta ou descreve o objeto.
+Possible look-alikes only. Confirm the item by other details.|Solo posibles objetos parecidos. Confirma el objeto con otros detalles.|Apenas objetos possivelmente semelhantes. Confirma o objeto com outros detalhes.
+Use as a look-alike tag|Usar como etiqueta de similitud|Usar como etiqueta de semelhança
+Look-alike tag added, not a confirmed identity.|Etiqueta de similitud añadida, no identificación confirmada.|Etiqueta de semelhança adicionada, sem identificação confirmada.
+Image comparison unavailable. You can still log the item manually.|Comparación no disponible. Puedes registrar el objeto manualmente.|Comparação indisponível. Podes registar o objeto manualmente.
+The reference catalogue has reached its limit.|Se ha alcanzado el límite del catálogo de referencias.|O catálogo de referências atingiu o limite.
 Item category|Categoría del objeto|Categoria do objeto
 Not specified|Sin especificar|Não especificada
 All item categories|Todas las categorías|Todas as categorias
@@ -61,7 +82,8 @@ Other electronics|Otros dispositivos electrónicos|Outros dispositivos eletróni
 Other items|Otros objetos|Outros objetos
 Restricted identity document|Documento de identidad restringido|Documento de identificação restrito
 Follow the approved identity-document procedure.|Sigue el procedimiento aprobado para documentos de identidad.|Segue o procedimento aprovado para documentos de identificação.
-For identification documents, log only where it is stored and who handles it. No photo, name, or document number.|Para documentos de identidad, registra solo dónde se guardan y quién los gestiona. No incluyas foto, nombre ni número de documento.|Para documentos de identificação, regista apenas onde estão guardados e quem os trata. Sem fotografia, nome ou número de documento.
+Do not log or photograph identity documents here. Follow your organisation’s existing procedure.|No registres ni fotografíes documentos de identidad aquí. Sigue el procedimiento de tu organización.|Não registes nem fotografes documentos de identificação aqui. Segue o procedimento da tua organização.
+Identity documents cannot be logged in TendKeep.|No se pueden registrar documentos de identidad en TendKeep.|Não é possível registar documentos de identificação no TendKeep.
 Use camera|Usar cámara|Usar a câmara
 Take photo with device camera|Hacer foto con la cámara del dispositivo|Tirar fotografia com a câmara do dispositivo
 Camera preview|Vista previa de la cámara|Pré-visualização da câmara

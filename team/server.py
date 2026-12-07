@@ -5,6 +5,7 @@ import datetime as dt
 import getpass
 import hashlib
 import hmac
+import io
 import json
 import os
 from pathlib import Path
@@ -14,12 +15,21 @@ import sqlite3
 import time
 from urllib.parse import parse_qs, urlsplit
 import uuid
+import warnings
 from wsgiref.simple_server import make_server
+
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 HERE = Path(__file__).resolve().parent
 KDF_ROUNDS = 600_000
 SESSION_TTL = 12 * 60 * 60
 MAX_BODY = 8192
+MAX_PHOTO_BYTES = 1024 * 1024
+MAX_PHOTO_PIXELS = 16_000_000
+MAX_PHOTO_EDGE = 4096
+MAX_STORED_EDGE = 1200
+Image.MAX_IMAGE_PIXELS = MAX_PHOTO_PIXELS
+PHOTO_TYPES = {"image/jpeg": "JPEG", "image/png": "PNG"}
 LOGIN_WINDOW = 600
 RETENTION_DAYS = 89
 COOKIE = "__Host-tendkeep_session"
@@ -149,6 +159,10 @@ def init_db(path):
           category TEXT NOT NULL DEFAULT ''
         );
         CREATE INDEX IF NOT EXISTS records_team_updated ON records(team, updated_at DESC);
+        CREATE TABLE IF NOT EXISTS photos (
+          record_id TEXT PRIMARY KEY REFERENCES records(id) ON DELETE CASCADE,
+          jpeg BLOB NOT NULL CHECK(length(jpeg) <= 1048576), created_at TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS audit (
           id INTEGER PRIMARY KEY, team TEXT NOT NULL, record_id TEXT NOT NULL REFERENCES records(id),
           actor TEXT NOT NULL REFERENCES users(username), revision INTEGER NOT NULL,
@@ -309,8 +323,10 @@ def create_record(con, user, data, env):
         raise APIError(422, "Choose a supported workflow.")
     record_id = uuid.uuid4().hex
     category = category_field(data.get("category", ""))
-    title = ID_TITLE if category == "id" else linesafe(data.get("title"), "title", 120, True)
-    action = ID_ACTION if category == "id" else linesafe(data.get("next_action", ""), "next_action", 180)
+    if category == "id":
+        raise APIError(422, "Identity documents are not accepted in TendKeep. Follow local procedures outside the app.")
+    title = linesafe(data.get("title"), "title", 120, True)
+    action = linesafe(data.get("next_action", ""), "next_action", 180)
     with con:
         con.execute("BEGIN IMMEDIATE")
         if session(con, env) != user:
@@ -320,7 +336,7 @@ def create_record(con, user, data, env):
                     assignee, state, revision, updated_at, updated_by, created_at, category) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
             record_id, user["team"], workflow, title,
             linesafe(data.get("location"), "location", 80, True),
-            action, "" if category == "id" else date_field(data.get("due", "")),
+            action, date_field(data.get("due", "")),
             user["username"], assignee(con, user["team"], data.get("assignee", "")), FLOW[workflow][0], 1,
             timestamp, user["username"], timestamp, category))
         record = con.execute("SELECT * FROM records WHERE id=?", (record_id,)).fetchone()
@@ -347,6 +363,8 @@ def update_record(con, user, record_id, data, env):
             raise APIError(422, "This record is closed.")
         vals = dict(row)
         category = category_field(data.get("category", row["category"]))
+        if row["category"] != "id" and category == "id":
+            raise APIError(422, "Identity documents are not accepted in TendKeep. Follow local procedures outside the app.")
         if row["category"] == "id" and category != "id":
             raise APIError(422, "Restricted identity records stay in the restricted category.")
         vals["category"] = category
@@ -385,6 +403,103 @@ def update_record(con, user, record_id, data, env):
     return visible(record)
 
 
+def photo_row(con, user, record_id):
+    return con.execute("SELECT * FROM records WHERE team=? AND id=? AND created_at>?",
+                       (user["team"], record_id, cutoff_iso())).fetchone()
+
+
+def read_photo(con, user, record_id):
+    photo = con.execute("""
+        SELECT p.jpeg FROM photos p JOIN records r ON r.id=p.record_id
+        WHERE r.team=? AND r.id=? AND r.created_at>? AND r.category<>'id'
+        """, (user["team"], record_id, cutoff_iso())).fetchone()
+    if not photo:
+        raise APIError(404, "Photo unavailable for this account or record.")
+    return bytes(photo["jpeg"])
+
+
+def photo_preconditions(con, user, record_id, revision, remove):
+    record = photo_row(con, user, record_id)
+    if not record:
+        raise APIError(404, "Record unavailable for this account.")
+    if record["category"] == "id":
+        raise APIError(422, "Restricted identity records cannot have photos.")
+    if not remove and record["state"] in CLOSED:
+        raise APIError(422, "Photos can only be attached to a saved open record.")
+    if record["revision"] != revision:
+        raise APIError(409, "Someone changed this record. Review the current version before trying again.", record=visible(record))
+    return record
+
+
+def photo_payload(env):
+    mime = env.get("CONTENT_TYPE", "").strip().lower()
+    if mime not in PHOTO_TYPES:
+        raise APIError(415, "Choose a JPEG or PNG photo.")
+    try:
+        n = int(env.get("CONTENT_LENGTH", ""))
+    except ValueError:
+        raise APIError(413, "A nonempty photo under 1 MiB is required.") from None
+    if not 0 < n <= MAX_PHOTO_BYTES:
+        raise APIError(413, "A nonempty photo under 1 MiB is required.")
+    raw = env["wsgi.input"].read(n)
+    if len(raw) != n:
+        raise APIError(400, "Incomplete photo upload.")
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(io.BytesIO(raw), formats=[PHOTO_TYPES[mime]]) as source:
+                w,h = source.size
+                if (w<1 or h<1 or w*h>MAX_PHOTO_PIXELS or max(w,h)>MAX_PHOTO_EDGE or
+                    getattr(source, "is_animated", False)):
+                    raise APIError(422, "Use a single image of up to 4096 pixels per side and 16 megapixels.")
+                oriented = ImageOps.exif_transpose(source)
+                oriented.thumbnail((MAX_STORED_EDGE, MAX_STORED_EDGE), Image.Resampling.LANCZOS)
+                rgba = oriented.convert("RGBA")
+                clean = Image.new("RGB", rgba.size, "#ffffff")
+                clean.paste(rgba, mask=rgba.getchannel("A"))
+                output = io.BytesIO()
+                clean.save(output, "JPEG", quality=86, exif=b"", icc_profile=None)
+    except (OSError, ValueError, SyntaxError, UnidentifiedImageError, Image.DecompressionBombError,
+            Image.DecompressionBombWarning):
+        raise APIError(422, "Could not safely read this JPEG or PNG.") from None
+    result = output.getvalue()
+    if len(result) > MAX_PHOTO_BYTES:
+        raise APIError(413, "The processed photo is too large.")
+    return result
+
+
+def change_photo(con, user, record_id, env, remove=False):
+    revision_header = env.get("HTTP_IF_MATCH", "")
+    if not re.fullmatch(r'"[1-9][0-9]{0,15}"', revision_header):
+        raise APIError(422, "Supply the record revision in If-Match.")
+    revision = int(revision_header[1:-1])
+    photo_preconditions(con, user, record_id, revision, remove)
+    if not remove and env.get("HTTP_X_TENDKEEP_PHOTO_CONFIRMED") != "true":
+        raise APIError(422, "Explicit staff confirmation is required to store a photo.")
+    sanitized = None if remove else photo_payload(env)
+    with con:
+        con.execute("BEGIN IMMEDIATE")
+        if session(con, env) != user:
+            raise APIError(401, "Please sign in.")
+        record = photo_preconditions(con, user, record_id, revision, remove)
+        if remove:
+            result = con.execute("DELETE FROM photos WHERE record_id=?", (record_id,))
+            if not result.rowcount:
+                return visible(record)
+        else:
+            con.execute("""INSERT INTO photos (record_id,jpeg,created_at) VALUES (?,?,?)
+                        ON CONFLICT(record_id) DO UPDATE SET jpeg=excluded.jpeg,created_at=excluded.created_at""",
+                        (record_id, sanitized, now_iso()))
+        result = con.execute("""UPDATE records SET revision=revision+1,updated_at=?,updated_by=?
+                            WHERE team=? AND id=? AND revision=?""",
+                             (now_iso(),user["username"],user["team"],record_id,revision))
+        if result.rowcount != 1:
+            raise APIError(409, "Someone changed this record. Refresh before trying again.")
+        record = con.execute("SELECT * FROM records WHERE team=? AND id=?",(user["team"],record_id)).fetchone()
+        audit(con, user, record, "delete_photo" if remove else "save_photo")
+        return visible(record)
+
+
 STATIC = {"/team/": ("index.html", "text/html; charset=utf-8"),
           "/team/board.js": ("board.js", "text/javascript; charset=utf-8"),
           "/team/board.css": ("board.css", "text/css; charset=utf-8")}
@@ -397,6 +512,7 @@ ROOT_STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
                "/app.js": ("app.js", "text/javascript; charset=utf-8"),
                "/reports.js": ("reports.js", "text/javascript; charset=utf-8"),
                "/camera.js": ("camera.js", "text/javascript; charset=utf-8"),
+               "/catalog.js": ("catalog.js", "text/javascript; charset=utf-8"),
                "/vendor/ocr/tesseract.min.js": ("vendor/ocr/tesseract.min.js", "text/javascript; charset=utf-8"),
                "/vendor/ocr/worker.min.js": ("vendor/ocr/worker.min.js", "text/javascript; charset=utf-8"),
                "/vendor/ocr/tesseract-core-lstm.wasm.js": ("vendor/ocr/tesseract-core-lstm.wasm.js", "text/javascript; charset=utf-8"),
@@ -417,7 +533,7 @@ ROOT_CSP = ("default-src 'none'; script-src 'self' 'unsafe-eval' https://cdn.jsd
             "style-src 'self'; connect-src 'self' https://storage.googleapis.com; img-src 'self' blob: data:; "
             "worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
 LIMIT = 500
-CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 STATUS = {200: "OK", 201: "Created", 308: "Permanent Redirect", 400: "Bad Request", 401: "Unauthorized",
           403: "Forbidden", 404: "Not Found", 409: "Conflict", 413: "Payload Too Large",
           415: "Unsupported Media Type", 422: "Unprocessable Content", 429: "Too Many Requests", 503: "Service Unavailable"}
@@ -453,7 +569,7 @@ def create_app(path, origin):
                 if filename == "index.html":
                     payload = payload.replace(b"</head>", b'<meta name="tendkeep-shared" content="enabled"></head>', 1)
             elif route.startswith("/team/api/"):
-                if method not in {"GET", "POST", "PATCH"}:
+                if method not in {"GET", "POST", "PATCH", "PUT", "DELETE"}:
                     raise APIError(404, "Not found.")
                 if method != "GET" and env.get("HTTP_ORIGIN") != origin:
                     raise APIError(403, "Same-origin requests only.")
@@ -483,6 +599,15 @@ def create_app(path, origin):
                         elif route == "/team/api/records" and method == "POST":
                             data = json_body(env)
                             result, code = {"record": create_record(con, user, data, env)}, 201
+                        elif re.fullmatch(r"/team/api/records/[a-f0-9]{32}/photo", route):
+                            record_id = route.split("/")[-2]
+                            if method == "GET":
+                                result = read_photo(con, user, record_id)
+                                mime = "image/jpeg"
+                            elif method in {"PUT", "DELETE"}:
+                                result = {"record": change_photo(con, user, record_id, env, method == "DELETE")}
+                            else:
+                                raise APIError(404, "Not found.")
                         elif route.startswith("/team/api/records/") and RECORD_ID.fullmatch(route.rsplit("/", 1)[1]):
                             record_id = route.rsplit("/", 1)[1]
                             if method == "PATCH":
@@ -497,11 +622,11 @@ def create_app(path, origin):
                                 raise APIError(404, "Not found.")
                         else:
                             raise APIError(404, "Not found.")
-                payload = json.dumps(result, ensure_ascii=False).encode("utf-8")
+                payload = result if mime == "image/jpeg" else json.dumps(result, ensure_ascii=False).encode("utf-8")
             else:
                 raise APIError(404, "Not found.")
         except APIError as err:
-            code, payload = err.status, json.dumps(err.body).encode("utf-8")
+            code, payload, mime = err.status, json.dumps(err.body).encode("utf-8"), "application/json; charset=utf-8"
         except sqlite3.Error:
             code, payload = 503, b'{"error":"Queue unavailable. Retry without assuming a save succeeded."}'
         headers = [("Content-Type", mime), ("Content-Length", str(len(payload))), ("Cache-Control", "no-store"),

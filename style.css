@@ -76,3 +76,8 @@ dl{display:grid;grid-template-columns:7rem 1fr;gap:4px;margin:.7em 0}dd{margin:0
 #camera-panel[hidden],#open-team[hidden]{display:none}
 #camera-preview{display:block;width:min(100%,36rem);max-height:55vh;object-fit:contain;background:#101416;border-radius:8px}
 #open-team{align-self:center}
+#catalog-tools{margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.catalog-grid{background:transparent;border:0;gap:8px}
+#catalog-matches,#catalog-entries{padding-left:1rem}
+#catalog-matches li,#catalog-entries li{margin:.35rem 0}
+#catalog-entries button,#catalog-matches button{margin-left:.5rem}

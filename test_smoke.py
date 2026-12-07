@@ -117,6 +117,26 @@ with sync_playwright() as pw:
             assert "cup" in p.locator("#vision-state").inner_text()
             p.locator("#apply").click()
             assert "cup" in p.locator("#tags").input_value()
+            p.locator("#catalog-tools summary").first.click()
+            p.locator("#catalog-label").fill("Reference cup")
+            p.locator("#catalog-image").set_input_files(coffee)
+            p.get_by_role("button",name="Add reference",exact=True).click()
+            p.get_by_text("Reference saved on this browser.",exact=True).wait_for(timeout=45000)
+            from base64 import b64decode
+            raw=p.evaluate("""()=>{const c=document.createElement('canvas');c.width=300;c.height=300;
+              const x=c.getContext('2d');x.fillStyle='#153040';x.fillRect(0,0,300,300);
+              x.fillStyle='#ffee00';x.fillRect(40,50,220,90);return c.toDataURL().split(',')[1]}""")
+            p.locator("#catalog-label").fill("Reference yellow plate")
+            p.locator("#catalog-image").set_input_files({"name":"placeholder.png","mimeType":"image/png","buffer":b64decode(raw)})
+            p.get_by_role("button",name="Add reference",exact=True).click()
+            p.get_by_text("Reference saved on this browser.",exact=True).wait_for(timeout=45000)
+            p.get_by_role("button",name="Find look-alikes",exact=True).click()
+            p.locator("#catalog-matches li").first.wait_for(timeout=45000)
+            assert "Reference cup" in p.locator("#catalog-matches li").first.inner_text()
+            p.locator("#catalog-matches li").first.get_by_role("button",name="Use as a look-alike tag").click()
+            assert "look-alike: Reference cup" in p.locator("#tags").input_value()
+            stored=p.evaluate("JSON.parse(localStorage.getItem('tendkeep.visual-catalog.v1'))")
+            assert len(stored)==2 and all(set(e)=={"label","vector"} and len(e["vector"])==1280 for e in stored)
             assert all(method=="GET" for method,_ in egress),egress
             p.route("https://**/*",lambda r:r.abort())
             p.reload()

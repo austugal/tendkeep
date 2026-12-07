@@ -10,3 +10,6 @@ label{display:grid;gap:.3rem;color:var(--muted);font-weight:600;font-size:.9rem;
 .report-metrics{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-bottom:.35rem;color:var(--muted)}
 .report-metrics strong{color:var(--mint)}#print-report table{border-collapse:collapse;width:100%}#print-report th,#print-report td{text-align:left;padding:.35rem .5rem;border:1px solid #bbb}
 @media print{body{background:#fff;color:#161616}body.printing main{display:none!important}body.printing #print-report:not([hidden]){display:block!important;background:#fff;color:#161616;border:0;margin:0;padding:0}#print-report tr{break-inside:avoid}#print-report thead{display:table-header-group}}
+
+.staff-attachment{margin-top:1rem;padding:1rem 0 0;border-top:1px solid var(--line)}
+.staff-attachment h3{margin:0 0 .4rem}.staff-photo{display:block;max-width:min(100%,520px);max-height:360px;object-fit:contain;margin:.75rem 0 0;border-radius:10px}

@@ -1,5 +1,6 @@
 """Integration suite. Uses a loopback service and entirely invented records."""
 import concurrent.futures
+import io
 import json
 import os
 from socketserver import ThreadingMixIn
@@ -7,6 +8,7 @@ import tempfile
 from pathlib import Path
 import threading
 import unittest
+from PIL import Image
 from urllib import request, error
 from wsgiref.simple_server import make_server, WSGIRequestHandler, WSGIServer
 from server import add_user, admin_account, create_app, init_db, db_connect, clock_iso, prune
@@ -123,18 +125,48 @@ class TeamTests(unittest.TestCase):
             request.urlopen(self.origin+"/team/server.py")
         self.assertEqual(found.exception.code,404)
 
-    def test_categories_and_id_minimization(self):
+    @staticmethod
+    def photo_fixture(format="JPEG", size=(128,64)):
+        image=Image.new("RGB",size,(93,136,127))
+        exif=Image.Exif();exif[270]="SYNTHETIC PRIVATE EXIF";exif[274]=6
+        buf=io.BytesIO();image.save(buf,format,exif=exif)
+        return buf.getvalue()
+
+    def photo(self, record, method="GET", raw=None, mode="image/jpeg", revision=1, cookie="", csrf="", origin=None, confirmed=True, declared_length=None):
+        headers={"Cookie":cookie,"X-CSRF-Token":csrf,"If-Match":f'"{revision}"'}
+        if confirmed and method=="PUT":
+            headers["X-TendKeep-Photo-Confirmed"]="true"
+        if method!="GET":
+            headers["Origin"]=self.origin if origin is None else origin
+        if raw is not None:
+            headers["Content-Type"]=mode
+        if declared_length is not None:
+            headers["Content-Length"]=str(declared_length)
+        q=request.Request(self.origin+"/team/api/records/"+record+"/photo", method=method, headers=headers, data=raw)
+        try:
+            res=request.urlopen(q,timeout=10)
+        except error.HTTPError as ex:
+            res=ex
+        with res:
+            body=res.read()
+            return res.status,(body if res.headers.get_content_type()=="image/jpeg" else json.loads(body)),res.headers
+
+    def test_categories_and_legacy_id_minimization(self):
         desk=self.sign("desk")
         code, invalid, _=self.api("records","POST",{**SAMPLES,"category":"unsupported"},**desk)
         self.assertEqual(code,422,invalid)
         code, data, _=self.api("records","POST",{**SAMPLES,"category":"id","title":"Synthetic Sensitive Name",
                                                "next_action":"Synthetic sensitive document number"},**desk)
-        self.assertEqual(code,201,data)
-        rec=data["record"]; route="records/"+rec["id"]
-        self.assertEqual(rec["category"],"id")
-        self.assertEqual(rec["title"],"Restricted identity document")
-        self.assertEqual(rec["next_action"],"Follow the restricted-item procedure.")
-        self.assertEqual(rec["due"],"")
+        self.assertEqual(code,422,data)
+        created=self.api("records","POST",{**SAMPLES,"category":"wallet"},**desk)
+        rec=created[1]["record"]; route="records/"+rec["id"]
+        self.assertEqual(self.api(route,"PATCH",{"revision":1,"category":"id"},**desk)[0],422)
+        # Simulate the metadata-only ID that an earlier release could create.
+        with db_connect(self.db) as con, con:
+            con.execute("""UPDATE records SET category='id',title='Restricted identity document',
+                        next_action='Follow the restricted-item procedure.',due='' WHERE id=?""",(rec["id"],))
+        self.assertEqual(self.photo(rec["id"],"PUT",self.photo_fixture(),**desk)[0],422)
+        self.assertEqual(self.photo(rec["id"],**desk)[0],404)
         self.assertEqual(self.api(route,"PATCH",{"revision":1,"category":"wallet"},**desk)[0],422)
         revised=self.api(route,"PATCH",{"revision":1,"title":"Do not retain this","next_action":"Do not retain",
                                         "due":"2027-01-03","location":"Restricted cupboard"},**desk)
@@ -146,11 +178,57 @@ class TeamTests(unittest.TestCase):
             row=dict(con.execute("SELECT * FROM records WHERE id=?",(rec["id"],)).fetchone())
             self.assertNotIn("Sensitive",repr(row))
             self.assertNotIn("Do not retain",repr(row))
-            # Keep tests independent in one temporary database.
             with con:
                 con.execute("DELETE FROM audit WHERE record_id=?",(rec["id"],))
                 con.execute("DELETE FROM records WHERE id=?",(rec["id"],))
         self.assertEqual(self.api("logout","POST",**desk)[0],200)
+
+    def test_photo_authorization_content_and_retention(self):
+        desk,eve,outsider=self.sign("desk"),self.sign("evening"),self.sign("outsider")
+        rec=self.api("records","POST",{**SAMPLES,"category":"wallet"},**desk)[1]["record"]
+        item_id=rec["id"]
+        original=self.photo_fixture()
+        self.assertEqual(self.photo(item_id)[0],401)
+        self.assertEqual(self.photo(item_id,"PUT",original,**outsider)[0],404)
+        self.assertEqual(self.photo(item_id,"PUT",original,origin="https://attacker.invalid",**desk)[0],403)
+        self.assertEqual(self.photo(item_id,"PUT",original,**{**desk,"csrf":""})[0],403)
+        rejected=self.photo(item_id,"PUT",original,confirmed=False,**desk)
+        self.assertEqual(rejected[0],422)
+        self.assertIn("Explicit staff confirmation",rejected[1]["error"])
+        self.assertEqual(self.photo(item_id,"PUT",original,mode="image/png",**desk)[0],422)
+        self.assertEqual(self.photo(item_id,"PUT",b"<html>not an image",**desk)[0],422)
+        self.assertEqual(self.photo(item_id,"PUT",b"x",declared_length=1024*1024+1,**desk)[0],413)
+        self.assertEqual(self.photo(item_id,"PUT",self.photo_fixture(size=(4097,1)),**desk)[0],422)
+        code,result,_=self.photo(item_id,"PUT",original,**desk)
+        self.assertEqual(code,200,result)
+        self.assertEqual(result["record"]["revision"],2)
+        self.assertEqual(self.photo(item_id,"PUT",original,**desk)[0],409)
+        self.assertEqual(self.photo(item_id,**outsider)[0],404)
+        self.assertEqual(self.photo(item_id,"DELETE",revision=2,**outsider)[0],404)
+        code,stored,headers=self.photo(item_id,**eve)
+        self.assertEqual(code,200)
+        self.assertEqual(headers["Cache-Control"],"no-store")
+        self.assertEqual(headers["X-Content-Type-Options"],"nosniff")
+        self.assertNotIn(b"SYNTHETIC PRIVATE EXIF",stored)
+        with Image.open(io.BytesIO(stored)) as img:
+            self.assertEqual(img.size,(64,128))
+            self.assertFalse(img.getexif())
+        self.assertNotIn("photo",self.api("records/"+item_id,**desk)[1]["record"])
+        self.assertEqual(self.photo(item_id,"DELETE",revision=2,**desk)[1]["record"]["revision"],3)
+        self.assertEqual(self.photo(item_id,**eve)[0],404)
+        self.assertEqual(self.photo(item_id,"PUT",original,revision=3,**desk)[0],200)
+        self.assertEqual(self.api("records/"+item_id,"PATCH",{"revision":4,"state":"Returned","confirmed":True},**desk)[0],200)
+        self.assertEqual(self.photo(item_id,"PUT",original,revision=5,**desk)[0],422)
+        self.assertEqual(self.photo(item_id,**eve)[0],200)
+        with db_connect(self.db) as con, con:
+            con.execute("UPDATE records SET created_at=? WHERE id=?",(clock_iso(-90),item_id))
+        self.assertEqual(self.photo(item_id,**eve)[0],404)
+        self.assertEqual(prune(self.db),1)
+        with db_connect(self.db) as con:
+            self.assertIsNone(con.execute("SELECT 1 FROM photos WHERE record_id=?",(item_id,)).fetchone())
+            self.assertIsNone(con.execute("SELECT 1 FROM audit WHERE record_id=?",(item_id,)).fetchone())
+        for person in (desk,eve,outsider):
+            self.assertEqual(self.api("logout","POST",**person)[0],200)
 
     def test_category_migration_preserves_existing_rows(self):
         with tempfile.TemporaryDirectory() as work:
@@ -192,10 +270,7 @@ class TeamTests(unittest.TestCase):
             self.assertTrue(anon.locator("#login").is_visible())
             self.assertFalse(anon.locator("#board").is_visible())
             _,outside=open_session("outsider")
-            front.locator('#record-form [name=category]').select_option("id")
-            self.assertTrue(front.locator('#record-form [name=title]').is_disabled())
-            self.assertTrue(front.locator('#record-form [name=next_action]').is_disabled())
-            self.assertTrue(front.locator('#record-form [name=due]').is_disabled())
+            self.assertEqual(front.locator('#record-form [name=category] option[value=id]').count(),0)
             front.locator('#record-form [name=category]').select_option("charger")
             self.assertFalse(front.locator('#record-form [name=title]').is_disabled())
             front.locator('#record-form [name=title]').fill("Braided adapter, two-browser test")
@@ -261,8 +336,21 @@ class TeamTests(unittest.TestCase):
             outside.locator("#refresh").click()
             outside.get_by_text("0 shown").wait_for()
             self.assertEqual(outside.get_by_text("Braided adapter, two-browser test",exact=True).count(),0)
-            for pg in (front,eve):
-                pg.get_by_role("button",name="Edit Braided adapter, two-browser test").click()
+            front.get_by_role("button",name="Edit Braided adapter, two-browser test").click()
+            front.locator("#photo-file").set_input_files({"name":"DEMO.jpg","mimeType":"image/jpeg","buffer":self.photo_fixture()})
+            front.locator("#photo-save").click()
+            front.get_by_text("Choose a photo and explicitly confirm staff-only storage.").wait_for()
+            front.locator("#photo-confirm").check()
+            front.locator("#photo-save").click()
+            front.get_by_text("Staff photo saved.",exact=False).wait_for()
+            front.locator("#photo-load").click()
+            front.locator("#record-photo").wait_for()
+            front.wait_for_function("() => document.querySelector('#record-photo').naturalWidth > 0")
+            pending.locator("#linked-photo-load").click()
+            pending.wait_for_function("() => document.querySelector('#linked-photo').naturalWidth > 0")
+            eve.locator("#refresh").click()
+            eve.locator("#refreshed").get_by_text("Last refreshed",exact=False).wait_for()
+            eve.get_by_role("button",name="Edit Braided adapter, two-browser test").click()
             front.locator('#edit-form [name=next_action]').fill("Call the duty desk")
             front.locator("#save-edit").click();front.get_by_text("Change saved to shared queue.").wait_for()
             eve.locator('#edit-form [name=next_action]').fill("Stale draft")
