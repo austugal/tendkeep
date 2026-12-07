@@ -5,7 +5,9 @@ TendKeep is a PWA. The hosted app provides a linked manifest with a standalone d
 - **Title:** TendKeep (subject to Partner Center reservation).
 - **Short description:** A local handover desk for lost property, repairs, and equipment loans.
 - **Description:** Give the next shift a clear record of what was found, what still needs repair, and what should come back. Find records by description, assign the next action, and review returns before closing them. English, Spanish and Portuguese (Portugal).
-- [Privacy](https://austugal.github.io/next-shift/privacy.html) · [Support](https://github.com/austugal/next-shift/issues). Store listing should describe single-device scope clearly and use real desktop screenshots at 1366×768 or larger. Do not include real records or guest details.
+- [Privacy](https://austugal.github.io/tendkeep/privacy.html) · [Support](https://github.com/austugal/tendkeep/issues). Store listing should describe single-device scope clearly and use real desktop screenshots at 1366×768 or larger. Do not include real records or guest details.
+
+The public demo is deliberately session-only. An operational Store build needs a dedicated persistent host and a Windows close/reopen test; don't package the demo as though it persisted records after closing.
 
 ## Packaging and validation
 1. Reserve the actual product in Partner Center and use its Package ID, Publisher ID and display name. Do not copy another app’s identity.

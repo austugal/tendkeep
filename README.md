@@ -1,5 +1,5 @@
 # TendKeep
-![Isometric TendKeep operations blueprint](overview.svg)
+![Isometric TendKeep operations blueprint](tendkeep-overview.svg)
 
 **Found items. Open repairs. Borrowed gear. Taken care of.** The shared-desk log for found items, unfinished repairs and borrowed gear. Designed for one staff workstation at a stable URL. No cloud account required. Open `index.html` in desktop Chrome/Edge (or serve this folder over HTTP for a consistent browser origin). Select **Try a sample handover**. Search `black charger braided`, open the likely match, and use the explicit verification step to record a return.
 
@@ -18,7 +18,7 @@ Reuses FrameReview's browser vision approach: pinned TensorFlow.js and COCO-SSD 
 
 Records and local history are stored in the browser, on the same origin and profile; they are neither cross-device nor authoritative, and can be lost when data is cleared. No PMS integration, no support for secure multi-user access, no SSO, no uploads, no automatic guest contact, no automatic returns, disposal or dispatch. The app does not set retention periods. Restricted records should use generic descriptions, with no photograph, ID number or card details. Do not write real guest information in any field. Histories are editable through browser storage and are not an audit of record. This version is for synthetic or approved pilot data only. Keep tool/policy ownership and statutory retention separate.
 
-The versioned JSON handover contains active records only: reference, workflow, title, status, location, responsible team, next action, due time, and whether it is demo data. It is a staff-reviewed snapshot, not a backup or identity verification. Review text before sharing; field content is not automatically anonymized. Photos, extended search tags and local event history are excluded. There is no import/sync in this version.
+The versioned JSON handover contains active records only: reference, workflow, title, status, location, responsible team, next action, due time, and whether it is demo data. It is a staff-reviewed snapshot, not a backup or identity verification. Review text before sharing; field content is not automatically anonymized. Photos, extended search tags and local event history are excluded. There is no handover-file import or sync. The separate backup restore tool can add records without overwriting existing ones.
 
 ## Pilot decision
 Give two staff teams ten matched scenarios each, use the existing log as the comparison, and record capture time, retrieval time, false matches and unowned follow-ups. Aim for 30% faster retrieval, no incorrect verified releases, and no lost follow-up; verify with approved materials before claiming savings. Before multi-device use, add tenant access controls, retention settings, activity audit, backup and recovery, and a real staff pilot. Do not build an OPERA integration simply because the product can export JSON.
@@ -30,7 +30,7 @@ Install Python Playwright, install Chromium with Playwright, then run `python pr
 See the [deployment and recovery runbook](DEPLOY.md). The single-desk release is separate from any future multi-device version.
 
 ## Public demo, privacy and license
-[Open TendKeep](https://austugal.github.io/next-shift/). Use the language switch for English, Español or Português (Portugal), then choose **Try a sample handover**. The public demo is for fictional data only and retains data only in the browser tab session. For an operational workstation, self-host on an access-limited dedicated HTTPS origin. [Privacy and support](https://austugal.github.io/next-shift/privacy.html).
+[Open TendKeep](https://austugal.github.io/tendkeep/). Use the language switch for English, Español or Português (Portugal), then choose **Try a sample handover**. The public demo is for fictional data only and retains data only in the browser tab session. For an operational workstation, self-host on an access-limited dedicated HTTPS origin. [Privacy and support](https://austugal.github.io/tendkeep/privacy.html).
 
 The app shell is available offline after a successful first load if the browser retains its cache. Photo suggestions require internet to acquire upstream assets. The two JavaScript dependencies have subresource integrity checks; the externally hosted model weights do not. If vendor isolation is required, use manual intake or serve a vetted model copy yourself. This repository’s code and graphics are MIT-licensed. Third-party code and model assets retain their upstream terms; they are not redistributed here.
 

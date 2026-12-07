@@ -26,7 +26,7 @@ jobs:
       - name: Stage static release
         run: |
           mkdir -p dist
-          cp index.html app.js locale.js sectors.js style.css overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
+          cp index.html app.js locale.js sectors.js style.css tendkeep-overview*.svg sw.js manifest.webmanifest icon-*.png privacy.html dist/
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

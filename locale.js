@@ -174,7 +174,7 @@ function translate(){
  for(const [n,s] of originals)n.nodeValue=s.replace(/\S(?:[\s\S]*\S)?/,v=>L(v));
  for(const [e,k,v] of attributes)e.setAttribute(k,L(v));
  const overview=document.querySelector(".overview");
- overview.src=lang==="en"?"overview.svg":lang==="es"?"overview-es.svg":"overview-pt.svg";
+ overview.src=lang==="en"?"tendkeep-overview.svg":lang==="es"?"tendkeep-overview-es.svg":"tendkeep-overview-pt.svg";
 }
 const pick=document.getElementById("locale");pick.value=lang;
 pick.addEventListener("change",()=>{lang=pick.value;try{localStorage.setItem("nextshift.language",lang)}catch{}translate();document.dispatchEvent(new Event("ns:locale"));});

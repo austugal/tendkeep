@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="580" viewBox="0 0 1080 580" role="img" aria-labelledby="t d">
+<title id="t" data-i="title">TendKeep shift control room</title><desc id="d" data-i="desc">Three work lanes for found items, repairs and loans lead to a confirmed staff record with an owner, due time and status.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1830"/><stop offset="1" stop-color="#111022"/></linearGradient>
+ <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 0H32V32" fill="none" stroke="#9ab4e0" opacity=".1"/></pattern>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#243c57"/><stop offset="1" stop-color="#142131"/></linearGradient>
+ <g id="tile"><path d="M0 0h388l37 28v49H0z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".73"/><path d="M388 0v28h37" fill="currentColor" fill-opacity=".23" stroke="currentColor" stroke-opacity=".73"/><path d="M0 0h6v77H0z" fill="currentColor"/><path d="m300 33 31-18 31 18-31 18z" fill="currentColor" fill-opacity=".27" stroke="currentColor"/><path d="M300 33v13l31 18 31-18V33l-31 18z" fill="#121e33" stroke="currentColor"/><path d="M331 51v13" stroke="currentColor"/></g>
+</defs>
+<style>text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}.micro{font-family:ui-monospace,Consolas,monospace;font-weight:650;font-size:13px;letter-spacing:1.55px;fill:#b5c8e3}.big{font-size:44px;font-weight:770;letter-spacing:-1.6px;fill:#f4f8ff}.label{font-size:22px;font-weight:780;fill:#f7fbff}.subtitle{font-size:16px;fill:#c5d3e6}.rail{fill:none;stroke:currentColor;stroke-width:2;opacity:.5}.signal{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 19;animation:travel 1.8s linear infinite}.delay{animation-duration:2.4s}.verified{animation:glow 4.2s ease-in-out infinite}@keyframes travel{to{stroke-dashoffset:-40}}@keyframes glow{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){.signal,.verified{animation:none}.signal{opacity:.6}}</style>
+<rect x="1" y="1" width="1078" height="578" rx="25" fill="url(#bg)" stroke="#486285" stroke-width="2"/><rect x="2" y="2" width="1076" height="576" rx="24" fill="url(#mesh)"/>
+<path d="M28 140h1024M28 496h1024" fill="none" stroke="#557196" stroke-opacity=".55"/>
+<text x="45" y="48" class="micro" data-i="kicker">TENDKEEP / OPERATIONS LOG</text><text x="43" y="95" class="big" data-i="headline">What happens next?</text><text x="46" y="119" class="subtitle" data-i="sub">Three work lanes. One clear handover.</text>
+<g style="color:#9ba5ff" transform="translate(46 164)"><use href="#tile"/><text x="25" y="32" class="label" data-i="found">FOUND</text><text x="25" y="55" class="subtitle" data-i="foundSub">Log a found item</text><path d="m325 20 6-4 6 4v7l-6 4-6-4zm0 0 6 4 6-4m-6 4v7" fill="none" stroke="currentColor" stroke-width="1.7"/></g>
+<g style="color:#4ce5cf" transform="translate(46 265)"><use href="#tile"/><text x="25" y="32" class="label" data-i="repair">REPAIR</text><text x="25" y="55" class="subtitle" data-i="repairSub">Assign a maintenance issue</text><path d="m320 28 8-7v-4l4-3v5h5l4-4-1 7-5 4h-4l-7 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g>
+<g style="color:#ffb063" transform="translate(46 366)"><use href="#tile"/><text x="25" y="32" class="label" data-i="loan">LOAN</text><text x="25" y="55" class="subtitle" data-i="loanSub">Track an item that is due back</text><path d="M321 18h19m-4-4 4 4-4 4m4 5h-19m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></g>
+<g style="color:#9ba5ff"><path class="rail" d="M471 204h60l80 64h45"/><path class="signal" d="M471 204h60l80 64h45"/></g>
+<g style="color:#4ce5cf"><path class="rail" d="M471 305h185"/><path class="signal delay" d="M471 305h185"/></g>
+<g style="color:#ffb063"><path class="rail" d="M471 406h60l80-64h45"/><path class="signal" d="M471 406h60l80-64h45"/></g>
+<path d="m666 184 35-24h300l-34 24zM1001 160v262l-34 26V184z" fill="#213955" stroke="#52779d" stroke-width="1.6"/><path d="M666 184h301v264H666z" fill="url(#glass)" stroke="#7495bb" stroke-width="1.6"/>
+<text x="687" y="221" class="label" data-i="sheet">Staff review</text>
+<path d="M687 243h260m-260 44h260m-260 42h260m-260 43h260" stroke="#6682a4" opacity=".58"/>
+<g class="micro"><text x="687" y="271" data-i="owner">OWNER</text><text x="687" y="314" data-i="due">DUE</text><text x="687" y="357" data-i="status">STATUS</text></g>
+<path d="M818 268h109m-109 43h78m-78 43h103" fill="none" stroke="#a4b8ce" stroke-width="4" stroke-linecap="round" opacity=".59"/>
+<rect x="687" y="388" width="259" height="39" rx="8" fill="#1d584e" stroke="#82f3cf"/><path d="m705 407 6 6 11-13" fill="none" stroke="#9df9da" stroke-width="2.7" class="verified" stroke-linecap="round" stroke-linejoin="round"/><text x="737" y="413" class="micro" style="fill:#caffea" data-i="confirmed">STAFF CONFIRMED</text>
+<g transform="translate(48 527)"><circle r="5" cx="3" cy="2" fill="#78f1cc"/><text x="20" y="7" class="micro" data-i="outcome">CAPTURE → REVIEW → HAND OVER</text></g>
+<text x="1027" y="534" text-anchor="end" class="micro" data-i="review">FOLLOW UP &amp; CLOSE</text>
+</svg>
