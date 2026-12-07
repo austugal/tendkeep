@@ -84,6 +84,20 @@ Restricted identity document|Documento de identidad restringido|Documento de ide
 Follow the approved identity-document procedure.|Sigue el procedimiento aprobado para documentos de identidad.|Segue o procedimento aprovado para documentos de identificação.
 Do not log or photograph identity documents here. Follow your organisation’s existing procedure.|No registres ni fotografíes documentos de identidad aquí. Sigue el procedimiento de tu organización.|Não registes nem fotografes documentos de identificação aqui. Segue o procedimento da tua organização.
 Identity documents cannot be logged in TendKeep.|No se pueden registrar documentos de identidad en TendKeep.|Não é possível registar documentos de identificação no TendKeep.
+Live suggestions|Sugerencias en directo|Sugestões em direto
+Live possibilities:|Posibles objetos:|Objetos possíveis:
+No useful live suggestion yet.|Aún no hay una sugerencia útil.|Ainda não há uma sugestão útil.
+Live suggestions unavailable. You can still take a photo.|Sugerencias en directo no disponibles. Aún puedes hacer una foto.|Sugestões em direto indisponíveis. Ainda podes tirar uma fotografia.
+Starting live suggestions on this device…|Iniciando las sugerencias en este dispositivo…|A iniciar sugestões neste dispositivo…
+Google Lens instructions|Instrucciones de Google Lens|Instruções do Google Lens
+tie|corbata|gravata
+keyboard|teclado|teclado
+mouse|ratón|rato
+remote|mando a distancia|comando
+sports ball|pelota|bola
+teddy bear|oso de peluche|urso de peluche
+scissors|tijeras|tesoura
+toothbrush|cepillo de dientes|escova de dentes
 Use camera|Usar cámara|Usar a câmara
 Take photo with device camera|Hacer foto con la cámara del dispositivo|Tirar fotografia com a câmara do dispositivo
 Camera preview|Vista previa de la cámara|Pré-visualização da câmara
@@ -237,6 +251,10 @@ From “who has it?” to “here’s what’s next.”|De «¿quién lo tiene?�
 For desks still juggling a binder, spreadsheet and group chat. Illustrative workflows, not customer case studies.|Para equipos que aún usan archivadores, hojas de cálculo y chats. Son ejemplos de uso, no casos de clientes.|Para equipas que ainda usam dossiers, folhas de cálculo e conversas de grupo. São exemplos de utilização, não casos de clientes.
 TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.|Guía de TendKeep: un cargador, una bisagra y un kit de proyector, cada uno con un equipo y un siguiente paso.|Guia TendKeep: um carregador, uma dobradiça e um kit de projetor, cada um com uma equipa e um próximo passo.
 Pause artwork motion|Pausar la animación|Pausar a animação
+Try a handover example|Prueba un ejemplo de relevo|Experimenta um exemplo de passagem de turno
+Explore lost property|Explorar objetos perdidos|Explorar objetos perdidos
+Explore repairs|Explorar reparaciones|Explorar reparações
+Explore equipment loans|Explorar préstamos de equipo|Explorar empréstimos de equipamento
 Explore the interactive handover|Explorar el relevo interactivo|Explorar a passagem de turno interativa
 TENDKEEP / FIELD GUIDE|TENDKEEP / GUÍA PRÁCTICA|TENDKEEP / GUIA PRÁTICO
 Follow a record through the shift|Sigue un registro durante el turno|Acompanha um registo durante o turno

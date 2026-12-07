@@ -1,6 +1,6 @@
 "use strict";
 const prefix="next-shift-shell-";
-const cacheName=prefix+"20261207j";
+const cacheName=prefix+"20261207k";
 const names=["./","index.html","style.css","app.js","camera.js","catalog.js","reports.js","locale.js","sectors.js","tendkeep-overview.svg","tendkeep-overview-es.svg","tendkeep-overview-pt.svg","manifest.webmanifest","icon-192.png","icon-512.png","privacy.html"];
 const urls=new Set(names.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener("install",e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll([...urls].map(u=>new Request(u,{cache:"reload"}))))));

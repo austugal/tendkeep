@@ -2,6 +2,11 @@
 <body><main>
 <header class="brand"><div><span class="eyebrow">TENDKEEP / OPERATIONS LOG</span><h1>Found items. Open repairs. Borrowed gear. Taken care of.</h1><p>Find the customer’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.</p></div><div class="brand-actions"><label class="locale-label">Language<select id="locale"><option value="en" translate="no">English</option><option value="es" translate="no">Español</option><option value="pt-PT" translate="no">Português (Portugal)</option></select></label><span class="local">● One shared browser · no cloud account</span><button id="samples">Try a sample handover</button><a id="open-team" href="./team/" hidden>Open shared queue</a></div></header>
 <img src="tendkeep-overview.svg" class="overview" width="1140" height="540" alt="TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.">
+<div class="hero-controls" role="group" aria-label="Try a handover example">
+<button type="button" class="hero-case" data-hero-case="0" aria-controls="tour" aria-expanded="false"><span class="hero-number" aria-hidden="true">01</span><span class="hero-case-name">Explore lost property</span><span class="hero-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="hero-case" data-hero-case="1" aria-controls="tour" aria-expanded="false"><span class="hero-number" aria-hidden="true">02</span><span class="hero-case-name">Explore repairs</span><span class="hero-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="hero-case" data-hero-case="2" aria-controls="tour" aria-expanded="false"><span class="hero-number" aria-hidden="true">03</span><span class="hero-case-name">Explore equipment loans</span><span class="hero-arrow" aria-hidden="true">↗</span></button>
+</div>
 <div class="field-motion"><button type="button" class="field-motion-toggle" id="field-motion-toggle" aria-pressed="false">Pause artwork motion</button></div>
 <details id="tour" class="field-tour">
 <summary>Explore the interactive handover</summary>
@@ -14,8 +19,8 @@
 <button type="button" aria-controls="tour-view" aria-pressed="false" data-tour-case="1">Repairs</button>
 <button type="button" aria-controls="tour-view" aria-pressed="false" data-tour-case="2">Equipment loans</button>
 </div>
-<div class="field-grid" id="tour-view" data-case="0">
-<div class="field-plate" aria-hidden="true"><div class="field-drawing"><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M37 67c-17 1-24 13-24 23 0 11 8 19 20 19h70c9 0 16-6 16-14S112 82 104 82H85" fill="none"/><rect x="36" y="46" width="48" height="43" rx="8"/><path d="M84 55h14m-14 17h14M49 57h22m-22 8h14" fill="none"/></g></svg></div><div class="field-drawing" hidden><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M19 48h43v55H19zM63 48h43v55H63z"/><path d="M62 43v65m-5-53h11m-11 13h11m-11 13h11m-11 13h11" fill="none"/><circle cx="32" cy="61" r="3"/><circle cx="32" cy="90" r="3"/><circle cx="93" cy="61" r="3"/><circle cx="93" cy="90" r="3"/></g></svg></div><div class="field-drawing" hidden><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M46 57V45a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v12" fill="none"/><rect x="14" y="57" width="102" height="46" rx="7"/><path d="M14 74h102M36 67v15m56-15v15m-38 8h22" fill="none"/></g></svg></div></div>
+<div class="field-grid" id="tour-view" data-case="0" data-step="0">
+<div class="field-plate" aria-hidden="true"><svg class="field-flow" viewBox="0 0 260 155" preserveAspectRatio="xMidYMid meet" focusable="false"><path class="field-route-ghost" d="M25 121h43l37-21h56l34-21h40M25 34h40l37 22h54l40-22h40"/><path class="field-route-track" d="M29 135h55l47-27h44l48-27"/><path class="field-route-fill" pathLength="100" d="M29 135h55l47-27h44l48-27"/><circle class="field-node field-node-1" cx="29" cy="135" r="4"/><circle class="field-node field-node-2" cx="131" cy="108" r="4"/><circle class="field-node field-node-3" cx="223" cy="81" r="4"/></svg><div class="field-drawing"><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M37 67c-17 1-24 13-24 23 0 11 8 19 20 19h70c9 0 16-6 16-14S112 82 104 82H85" fill="none"/><rect x="36" y="46" width="48" height="43" rx="8"/><path d="M84 55h14m-14 17h14M49 57h22m-22 8h14" fill="none"/></g></svg></div><div class="field-drawing" hidden><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M19 48h43v55H19zM63 48h43v55H63z"/><path d="M62 43v65m-5-53h11m-11 13h11m-11 13h11m-11 13h11" fill="none"/><circle cx="32" cy="61" r="3"/><circle cx="32" cy="90" r="3"/><circle cx="93" cy="61" r="3"/><circle cx="93" cy="90" r="3"/></g></svg></div><div class="field-drawing" hidden><svg viewBox="0 0 130 130" aria-hidden="true" focusable="false"><path class="tour-guides" d="M9 35H121M9 112H121M10 28v91m110-91v91" fill="none"/><g class="tour-object"><path d="M46 57V45a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v12" fill="none"/><rect x="14" y="57" width="102" height="46" rx="7"/><path d="M14 74h102M36 67v15m56-15v15m-38 8h22" fill="none"/></g></svg></div></div>
 <div class="field-sheet">
 <ol class="field-stages" aria-label="Handover stages">
 <li aria-current="step">Log it</li><li>Hand it over</li><li>Close the loop</li>
@@ -29,7 +34,7 @@
 </div>
 <div class="field-controls"><button type="button" id="tour-prev" aria-controls="tour-view">Previous step</button><button type="button" id="tour-next" aria-controls="tour-view">Next step</button></div>
 </div></details>
-<nav aria-label="Workspace"><button id="desk-tab" aria-pressed="true">Operations desk</button><button id="sectors-tab" aria-pressed="false">Where it fits</button></nav>
+<nav aria-label="Workspace"><button id="desk-tab" aria-controls="desk" aria-pressed="true">Operations desk</button><button id="sectors-tab" aria-controls="sectors" aria-pressed="false">Where it fits</button></nav>
 <section id="desk">
 <div class="quickstart" aria-label="How it works">
 <article><b aria-hidden="true">01</b><div><h2>Log it</h2><p>Choose an item, a repair or a loan. Say where it is.</p></div></article>
@@ -53,9 +58,11 @@
 <button type="button" id="camera-open">Use camera</button>
 <label>Take photo with device camera<input id="camera-native" type="file" accept="image/*" capture="environment"></label>
 </div>
-<div id="camera-panel" hidden><video id="camera-preview" muted autoplay playsinline aria-label="Camera preview"></video>
+<div id="camera-panel" hidden><div class="live-camera-frame"><video id="camera-preview" muted autoplay playsinline aria-label="Camera preview"></video><canvas id="live-camera-overlay" aria-hidden="true"></canvas></div>
+<button type="button" id="live-camera-toggle" aria-pressed="false" disabled>Live suggestions</button>
+<p id="live-camera-label" role="status" aria-live="polite"></p>
 <div class="actions"><button type="button" id="camera-capture" disabled>Capture photo</button><button type="button" id="camera-stop">Close camera</button></div></div>
-<p class="camera-hint">Aim at the printed model name or number. Keep serial numbers, IMEI and customer details out of the frame.</p>
+<p class="camera-hint">Aim at the printed model name or number. Keep serial numbers, IMEI and customer details out of the frame. <a href="https://support.google.com/chrome/answer/15086890" target="_blank" rel="noopener noreferrer">Google Lens instructions</a></p>
 <p id="camera-status" role="status"></p><p id="phone-findings" role="status"></p>
 <button type="button" id="phone-confirm" hidden>Use confirmed model tag</button>
 <img id="preview" alt="Temporary item photo" hidden><div class="actions"><button type="button" id="suggest" disabled>Suggest object tag</button><button type="button" id="apply" hidden>Use suggested tag</button></div><small id="vision-state" role="status">Works for common objects only. Add specific details yourself.</small>

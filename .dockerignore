@@ -1,0 +1,8 @@
+.git
+**/__pycache__
+**/*.sqlite*
+.env*
+*.pem
+*.key
+vendor
+dist

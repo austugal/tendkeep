@@ -6,12 +6,12 @@
 **Found items. Open repairs. Borrowed gear. Taken care of.** The shared-desk log for found items, unfinished repairs and borrowed gear. The public demo is local and sample-only. The private deployment adds an authenticated team queue.
 
 ## From camera to handover
-1. On a phone, choose **Use camera**, grant camera permission, and take a photo. If live preview is blocked, use the device camera picker or choose a saved image.
+1. On a phone, choose **Use camera** and grant camera permission. Turn on **Live suggestions** to see on-device boxes for common objects while aiming, then take a photo for a separate, more careful label check. If live preview is blocked, use the device camera picker or choose a saved image.
 2. Frame a visible model name or printed model code. On-device text reading suggests supported exact models (examples: iPhone 15 Pro, Samsung Galaxy S24 Ultra, Xiaomi Redmi Note 13 Pro 5G). Staff confirm the suggestion before it becomes a searchable tag. No reliable label means no exact-model guess. The optional common-object tagger can still suggest a category.
 3. Add a description, location, responsible person or team and next step. On a configured private host, use **Review in shared queue** and check the draft before saving. Use the record link to hand over; an account and team access are required. Staff can update follow-ups from another browser.
 4. Scanning does not upload or retain the photo or raw OCR. On the private host only, staff can explicitly attach a separate, approved item photo to a saved record. It is re-encoded to strip metadata and expires with the record. Use fictional test data first. Never capture private screens, IMEI or serial numbers, identity documents, people or customer data.
 
-The public GitHub Pages app does not host shared records or accounts. See the [private HTTPS rollout](team/README.md) for deployment, access setup and the 90-day limit. This release has no audio recognition, no automatic Google Lens upload and no exact visual identification promise for an unmarked item. Staff can use [Google Lens separately](https://support.google.com/websearch/answer/1325808?co=GENIE.Platform%3DAndroid&hl=en) for operator-approved non-sensitive photos.
+The public GitHub Pages app does not host shared records or accounts. See the [private HTTPS rollout](team/README.md) for deployment, access setup and the 90-day limit. This release has no audio recognition, no automatic Google Lens upload and no exact visual identification promise for an unmarked item. The live preview uses the open-source [COCO-SSD detector](https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd), not a public image index. Staff can use [Google Lens separately](https://support.google.com/chrome/answer/15086890) for operator-approved non-sensitive items. TendKeep never sends a photo or frame to Lens.
 
 ## Beyond phones
 Use the category filter for phones, clothing, wallets, chargers, eyewear, keys, bags and electronics. Choose **Other items** for something outside the list and describe it in your own words. A supported visible label can suggest a category; unmarked or ambiguous items still need staff judgement. Identity documents are out of scope. Use the operator’s existing procedure; do not log or photograph them in TendKeep.
@@ -48,6 +48,7 @@ Install Python Playwright, install Chromium with Playwright, then run `python pr
 Use the [installable web app and packaging guide](packages/README.md) for the browser install, the unpacked Chromium launcher, and the Android APK build steps. The browser launcher requests no camera or page privileges. No signed APK is included.
 
 ## Deploy
+For a dedicated private HTTPS host, use the [container deployment guide](deployment/README.md).
 See the [deployment and recovery runbook](DEPLOY.md). The single-desk release is separate from any future multi-device version.
 
 ## Public demo, privacy and license

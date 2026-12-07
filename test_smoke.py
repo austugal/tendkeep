@@ -137,6 +137,26 @@ with sync_playwright() as pw:
             assert "look-alike: Reference cup" in p.locator("#tags").input_value()
             stored=p.evaluate("JSON.parse(localStorage.getItem('tendkeep.visual-catalog.v1'))")
             assert len(stored)==2 and all(set(e)=={"label","vector"} and len(e["vector"])==1280 for e in stored)
+            opaque_coffee=__import__("base64").b64encode(Path(coffee).read_bytes()).decode()
+            p.evaluate("""async data=>{
+              const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();
+              Object.defineProperty(navigator.mediaDevices,'getUserMedia',{configurable:true,value:async spec=>{
+                if(spec.audio!==false)throw Error('Unexpected microphone request');
+                const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;
+                const g=c.getContext('2d');const draw=()=>g.drawImage(i,0,0);
+                draw();window.demoLive=c.captureStream(12);setInterval(draw,90);return window.demoLive;
+              }});
+            }""",opaque_coffee)
+            before_tag=p.locator("#tags").input_value()
+            p.get_by_role("button",name="Use camera",exact=True).click()
+            p.locator("#live-camera-toggle:enabled").wait_for()
+            p.get_by_role("button",name="Live suggestions",exact=True).click()
+            p.get_by_text("Live possibilities: cup",exact=True).wait_for(timeout=45000)
+            assert p.locator("#live-camera-toggle").get_attribute("aria-pressed")=="true"
+            assert p.locator("#tags").input_value()==before_tag
+            p.get_by_role("button",name="Close camera",exact=True).click()
+            assert p.evaluate("window.demoLive.getTracks().every(t=>t.readyState==='ended')")
+            assert p.locator("#live-camera-toggle").get_attribute("aria-pressed")=="false"
             assert all(method=="GET" for method,_ in egress),egress
             p.route("https://**/*",lambda r:r.abort())
             p.reload()

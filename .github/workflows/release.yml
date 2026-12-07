@@ -41,8 +41,14 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: dist
+  private-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify the private container over HTTPS and persistent storage
+        run: bash deployment/ci-smoke.sh
   deploy:
-    needs: verify
+    needs: [verify, private-package]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

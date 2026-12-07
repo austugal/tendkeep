@@ -4,6 +4,59 @@
  const here=new URL("./vendor/ocr/",document.currentScript.src), asset=n=>new URL(n,here).href;
  const [open,panel,video,capture,close,native,cameraStatus,findings,confirmModel]=["camera-open","camera-panel","camera-preview","camera-capture","camera-stop","camera-native","camera-status","phone-findings","phone-confirm"].map($);
  if(!confirmModel)return;
+ const liveToggle=$("live-camera-toggle"),overlay=$("live-camera-overlay"),liveLabel=$("live-camera-label");
+ const acceptable=new Set(["backpack","suitcase","handbag","bicycle","bottle","cup","laptop","cell phone","book","umbrella","tie","keyboard","mouse","remote","sports ball","teddy bear","scissors","toothbrush"]);
+ let live=false,liveEpoch=0,liveTimer=0,liveBusy=false;
+ const sample=document.createElement("canvas");
+ const sayLive=s=>{const message=L(s);if(liveLabel.textContent!==message)liveLabel.textContent=message;};
+ function clearOverlay(){overlay.getContext("2d").clearRect(0,0,overlay.width,overlay.height);}
+ function haltLive(){
+  live=false;liveEpoch++;clearTimeout(liveTimer);
+  liveToggle.setAttribute("aria-pressed","false");
+  clearOverlay();sayLive("");sample.width=sample.height=1;
+ }
+ function drawMatches(hits){
+  const w=overlay.width=sample.width,h=overlay.height=sample.height;
+  const g=overlay.getContext("2d");
+  g.lineWidth=Math.max(2,w/140);g.strokeStyle="#c1efba";g.font="bold "+Math.max(14,w/26)+"px system-ui";g.textBaseline="top";
+  for(const hit of hits){
+   const [x,y,a,b]=hit.bbox,label=L(hit.class);
+   const left=Math.max(0,Math.min(x,w-85)),top=Math.max(0,y-23);
+   g.strokeRect(x,y,a,b);g.fillStyle="#1d382b";g.fillRect(left,top,Math.min(w-left,g.measureText(label).width+14),22);
+   g.fillStyle="#fff";g.fillText(label,left+7,top+3,w-left-7);
+  }
+  const msg=[...new Set(hits.map(hit=>L(hit.class)))].join(", ");
+  if(msg){
+   const message=L("Live possibilities:")+" "+msg;
+   if(liveLabel.textContent!==message)liveLabel.textContent=message;
+  }else sayLive("No useful live suggestion yet.");
+ }
+ async function liveScan(token){
+  if(token!==liveEpoch||!live||!stream||document.hidden)return;
+  if(liveBusy||!video.videoWidth){liveTimer=setTimeout(()=>liveScan(token),250);return;}
+  liveBusy=true;
+  const began=performance.now();
+  try{
+   const model=await window.tendObjectModel();if(token!==liveEpoch||!live||!stream)return;
+   const scale=Math.min(1,384/Math.max(video.videoWidth,video.videoHeight));
+   sample.width=Math.max(1,Math.round(video.videoWidth*scale));
+   sample.height=Math.max(1,Math.round(video.videoHeight*scale));
+   sample.getContext("2d").drawImage(video,0,0,sample.width,sample.height);
+   const hits=(await model.detect(sample,18,.62)).filter(h=>acceptable.has(h.class)).slice(0,3);
+   if(token===liveEpoch&&live)drawMatches(hits);
+  }catch{
+   if(token===liveEpoch){haltLive();sayLive("Live suggestions unavailable. You can still take a photo.");}
+  }finally{
+   liveBusy=false;
+   if(token===liveEpoch&&live&&stream)liveTimer=setTimeout(()=>liveScan(token),Math.max(220,900-(performance.now()-began)));
+  }
+ }
+ liveToggle.onclick=()=>{
+  if(live){haltLive();return;}
+  if(!stream)return;
+  live=true;liveToggle.setAttribute("aria-pressed","true");sayLive("Starting live suggestions on this device…");
+  void liveScan(++liveEpoch);
+ };
  let stream,cameraEpoch=0,analyzeEpoch=0,worker=null,model="",confirmed="",category="",engine;
  const note=s=>cameraStatus.textContent=L(s), result=s=>findings.textContent=L(s);
  const names=/\b(?:iPhone\s+(?:SE\s*\([23](?:nd|rd)\s+generation\)|1[1-7](?:\s+(?:Pro\s+Max|Pro|Plus|mini|Air)|e)?|X[RS]?(?:\s+Max)?|[678](?:\s+Plus)?)|(?:Samsung\s+)?Galaxy\s+(?:S\s*2[0-6](?:\s*(?:Ultra|Plus|FE)|\+)?|A\s*[0-9]{2}(?:\s*5G)?|Z\s+(?:Fold|Flip)\s*[2-7])|(?:Xiaomi\s+)?Redmi\s+(?:Note\s+1[0-5](?:\s+(?:Pro\s*\+|Pro|S))?(?:\s+5G)?|1[0-5](?:[AC])?(?:\s+5G)?)|(?:Google\s+)?Pixel\s+(?:[6-9]|10)(?:\s+(?:Pro\s+XL|Pro\s+Fold|Pro))?)(?=$|[^a-z0-9])/gi;
@@ -40,6 +93,7 @@
   return hits.length===1?hits[0][0]:"";
  }
  function stop(){
+  haltLive();liveToggle.disabled=true;
   cameraEpoch++;stream?.getTracks().forEach(t=>t.stop());stream=null;
   video.srcObject=null;panel.hidden=true;capture.disabled=true;open.disabled=false;
  }
@@ -68,7 +122,7 @@
    if(epoch!==cameraEpoch){s.getTracks().forEach(t=>t.stop());return;}
    stream=s;video.srcObject=s;
    await video.play();
-   if(epoch===cameraEpoch){capture.disabled=false;note("Frame the visible model label. Keep serial and IMEI numbers out of view.");}
+   if(epoch===cameraEpoch){capture.disabled=false;liveToggle.disabled=false;note("Frame the visible model label. Keep serial and IMEI numbers out of view.");}
   }catch{
    if(epoch===cameraEpoch){stop();note("Camera permission denied or unavailable. Use the device camera picker or a saved photo.");}
   }

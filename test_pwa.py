@@ -33,7 +33,31 @@ with sync_playwright() as pw:
             p.locator("#search").fill(query)
             p.get_by_role("heading",name=result).wait_for()
             assert p.locator(".overview").evaluate("(e)=>e.naturalWidth")>0
-        p.locator("#tour summary").click()
+        hero_repair=p.get_by_role("button",name="Explore repairs",exact=True)
+        assert hero_repair.get_attribute("aria-expanded")=="false"
+        hero_repair.focus()
+        p.keyboard.press("Enter")
+        assert p.locator("#tour").evaluate("(el) => el.open")
+        assert hero_repair.get_attribute("aria-expanded")=="true"
+        assert p.locator("#tour summary").evaluate("(el) => el===document.activeElement")
+        assert p.locator("#tour-title").inner_text()=="Loose door hinge"
+        assert p.locator("#tour-next").evaluate("""el => {
+            el.click(); const [motion]=document.querySelector('.field-story').getAnimations();
+            return motion?.effect.getKeyframes()[0].transform==='translateX(12px)';
+        }""")
+        assert p.locator("#tour-view").get_attribute("data-step")=="1"
+        assert p.locator("#tour-prev").evaluate("""el => {
+            el.click(); const [motion]=document.querySelector('.field-story').getAnimations();
+            return motion?.effect.getKeyframes()[0].transform==='translateX(-12px)';
+        }""")
+        assert p.locator("[data-tour-case='0']").evaluate("""el => {
+            el.click(); const active=document.querySelector('.field-drawing:not([hidden])');
+            return active.getAnimations()[0]?.effect.getKeyframes()[0].transform.includes('scale(0.93)');
+        }""")
+        assert p.locator("#sectors-tab").evaluate("""el => {
+            el.click(); return document.querySelector('#sectors').getAnimations().length===1;
+        }""")
+        p.locator("#desk-tab").click()
         p.get_by_role("button",name="Equipment loans",exact=True).click()
         assert p.locator("#tour-title").inner_text()=="Projector kit"
         assert p.locator("#tour-ref").inner_text()=="01 / 03"
@@ -45,9 +69,11 @@ with sync_playwright() as pw:
         assert p.locator("#active-count").inner_text()=="3"
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
         p.locator("#locale").select_option("es")
+        assert p.get_by_role("button",name="Explorar reparaciones",exact=True).is_visible()
         assert p.locator("#tour-title").inner_text()=="Kit de proyector"
         assert "comprueba el contenido" in p.locator("#tour-action").inner_text()
         p.locator("#locale").select_option("pt-PT")
+        assert p.get_by_role("button",name="Explorar reparações",exact=True).is_visible()
         assert p.locator("#tour-title").inner_text()=="Kit de projetor"
         assert "verifica o conteúdo" in p.locator("#tour-action").inner_text()
         p.locator("#field-motion-toggle").click()
@@ -59,6 +85,8 @@ with sync_playwright() as pw:
         p.locator("#tour-prev").click()
         assert p.locator(".field-story").evaluate("(el) => el.getAnimations().length")==0
         assert p.locator("#field-motion-toggle").is_hidden()
+        assert p.locator("#sectors-tab").evaluate("el => { el.click(); return document.querySelector('#sectors').getAnimations().length===0; }")
+        p.locator("#desk-tab").click()
         p.goto(url+"#tour")
         assert p.locator("#tour").evaluate("(el) => el.open")
         p.locator("#tour summary").click()
@@ -72,4 +100,4 @@ with sync_playwright() as pw:
         p.get_by_role("heading",name="Offline item").wait_for()
         p.reload()
         p.get_by_role("heading",name="Offline item").wait_for()
-        print("PASS: localized examples and search in EN / ES / PT-PT, PWA manifest and icons, offline save and reload")
+        print("PASS: artwork buttons, directional and reduced motion, EN / ES / PT-PT, PWA manifest and icons, offline save and reload")

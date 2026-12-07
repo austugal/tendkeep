@@ -1,0 +1,61 @@
+name: tendkeep-private
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    image: tendkeep-private:local
+    environment: &appenv
+      TENDKEEP_DB: /var/lib/tendkeep/workspace.sqlite
+      TENDKEEP_ORIGIN: "https://${TENDKEEP_DOMAIN:?Set TENDKEEP_DOMAIN to your approved HTTPS hostname}"
+    volumes:
+      - records:/var/lib/tendkeep
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/',timeout=2).status==200"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 10s
+  retention:
+    image: tendkeep-private:local
+    pull_policy: never
+    command: ["python", "deployment/prune_worker.py"]
+    environment: *appenv
+    volumes:
+      - records:/var/lib/tendkeep
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+  gateway:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      TENDKEEP_DOMAIN: "${TENDKEEP_DOMAIN:?Set TENDKEEP_DOMAIN to your approved HTTPS hostname}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - tls_config:/config
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  records:
+  tls_data:
+  tls_config:

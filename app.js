@@ -259,7 +259,18 @@ $("apply-restore").onclick=()=>{
  $("restore-review").close();
 };
 $("cancel-restore").onclick=()=>{pendingRestore=[];$("restore-review").close()};
-function tab(desk){$("desk").hidden=!desk;$("sectors").hidden=desk;$("desk-tab").setAttribute("aria-pressed",desk);$("sectors-tab").setAttribute("aria-pressed",!desk)}
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+let viewMotion;
+function tab(desk){
+ const incoming=$(desk?"desk":"sectors");
+ if(!incoming.hidden)return;
+ viewMotion?.cancel();
+ $("desk").hidden=!desk;$("sectors").hidden=desk;
+ $("desk-tab").setAttribute("aria-pressed",desk);$("sectors-tab").setAttribute("aria-pressed",!desk);
+ if(!reducedMotion.matches&&incoming.animate)
+  viewMotion=incoming.animate([{opacity:.78,transform:"translateX("+(desk?-9:9)+"px)"},{opacity:1,transform:"none"}],{duration:225,easing:"cubic-bezier(.2,.72,.28,1)"});
+}
+reducedMotion.addEventListener("change",()=>{if(reducedMotion.matches)viewMotion?.cancel()});
 $("desk-tab").onclick=()=>tab(true);$("sectors-tab").onclick=()=>tab(false);
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){try{records=read();render();if($("detail").open)$("detail").close();if($("handover").open)$("handover").close();}catch{say("Local records may have changed; reload before adding new records.")}}});
 document.addEventListener("ns:locale",()=>{if($("detail").open)$("detail").close();if($("handover").open)$("handover").close();if($("restore-review").open)$("restore-review").close();if($("queue-report").open)$("queue-report").close();clearPhoto();syncForm();render();});
@@ -276,6 +287,7 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
  const drawings=[...tour.querySelectorAll(".field-drawing")];
  const stages=[...tour.querySelectorAll(".field-stages li")];
  const story=tour.querySelector(".field-story");
+ const heroCases=[...document.querySelectorAll("[data-hero-case]")];
  const prev=document.getElementById("tour-prev"),next=document.getElementById("tour-next");
  const items=[
   ["Black USB-C charger","Log the charger and its storage location: bin B04.","Reception searches by description and checks the likely match.","Staff verify the claim before recording the return."],
@@ -289,10 +301,17 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
   motionToggle.setAttribute("aria-pressed",String(paused));
   cover.dataset.still=String(paused);
   cover.src=cover.src.split("#")[0]+(paused?"#still":"");
+  if(paused)cancelTourMotion();
  });
- let example=0, step=0, motion;
- function show(animate=false){
+ let example=0, step=0, storyMotion, drawingMotion;
+ function cancelTourMotion(){storyMotion?.cancel();drawingMotion?.cancel()}
+ function syncHero(){
+  heroCases.forEach((b,i)=>b.setAttribute("aria-expanded",String(tour.open&&i===example)));
+ }
+ function show(direction=0, changedCase=false){
   view.dataset.case=String(example);
+  view.dataset.step=String(step);
+  syncHero();
   cases.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===example)));
   drawings.forEach((d,i)=>d.hidden=i!==example);
   stages.forEach((s,i)=>i===step?s.setAttribute("aria-current","step"):s.removeAttribute("aria-current"));
@@ -301,13 +320,27 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
   document.getElementById("tour-action").textContent=L(items[example][step+1]);
   prev.setAttribute("aria-disabled",String(step===0));
   next.textContent=L(step===2?"Restart this example":"Next step");
-  if(motion)motion.cancel();
-  if(animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&story.animate)
-   motion=story.animate([{opacity:.55,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:245,easing:"cubic-bezier(.2,.7,.25,1)"});
+  cancelTourMotion();
+  if(!direction||reducedMotion.matches||cover.dataset.still==="true"||!story.animate)return;
+  const slide=direction*(changedCase?20:12);
+  storyMotion=story.animate([{opacity:.59,transform:"translateX("+slide+"px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.18,.72,.25,1)"});
+  if(changedCase)
+   drawingMotion=drawings[example].animate([{opacity:.4,transform:"translateX("+(-slide)+"px) scale(.93)"},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.2,.75,.22,1)"});
  }
- cases.forEach((b,i)=>b.addEventListener("click",()=>{example=i;step=0;show(true)}));
- prev.addEventListener("click",()=>{if(step){step--;show(true)}});
- next.addEventListener("click",()=>{step=(step+1)%3;show(true)});
+ function chooseExample(i){
+  if(i===example&&step===0){syncHero();return}
+  const direction=i===example?-1:Math.sign(i-example), changedCase=i!==example;
+  example=i;step=0;show(direction,changedCase);
+ }
+ cases.forEach((b,i)=>b.addEventListener("click",()=>chooseExample(i)));
+ heroCases.forEach((b,i)=>b.addEventListener("click",()=>{
+  tour.open=true;chooseExample(i);
+  tour.querySelector("summary").focus();
+ }));
+ tour.addEventListener("toggle",syncHero);
+ reducedMotion.addEventListener("change",()=>{if(reducedMotion.matches)cancelTourMotion()});
+ prev.addEventListener("click",()=>{if(step){step--;show(-1)}});
+ next.addEventListener("click",()=>{const restart=step===2;step=(step+1)%3;show(restart?-1:1)});
  function openFromLink(){if(location.hash==="#tour")tour.open=true}
  window.addEventListener("hashchange",openFromLink);
  document.addEventListener("ns:locale",()=>show());
