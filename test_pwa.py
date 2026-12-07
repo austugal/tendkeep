@@ -12,6 +12,11 @@ with sync_playwright() as pw:
         assert m.ok and m.json()["display"]=="standalone" and len(m.json()["icons"])==2
         for item in m.json()["icons"]:
             icon=ctx.request.get(url+item["src"]);assert icon.ok and icon.body().startswith(b"\x89PNG")
+        assert p.locator("#cover-title").inner_text()=="Find it.\nFollow it through."
+        assert p.locator("#live-cover").is_visible()
+        assert p.locator(".overview").is_hidden()
+        assert p.locator('[data-hero-case="2"]').bounding_box()["y"] < 630
+        assert p.locator(".cover-poster").evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(215, 238, 134)"
         p.locator("#samples").click()
         for code, heading, selector, query, result in [
             ("es","Mesa de operaciones","Dónde encaja","cargador negro","Cargador USB-C negro"),
@@ -41,6 +46,8 @@ with sync_playwright() as pw:
         assert hero_repair.get_attribute("aria-expanded")=="true"
         assert p.locator("#tour summary").evaluate("(el) => el===document.activeElement")
         assert p.locator("#tour-title").inner_text()=="Loose door hinge"
+        assert p.locator("#live-cover").get_attribute("data-scene")=="1"
+        assert p.locator(".cover-object-b").evaluate("(el)=>getComputedStyle(el).visibility")=="visible"
         assert p.locator("#tour-next").evaluate("""el => {
             el.click(); const [motion]=document.querySelector('.field-story').getAnimations();
             return motion?.effect.getKeyframes()[0].transform==='translateX(12px)';
@@ -76,6 +83,7 @@ with sync_playwright() as pw:
         assert p.get_by_role("button",name="Explorar reparações",exact=True).is_visible()
         assert p.locator("#tour-title").inner_text()=="Kit de projetor"
         assert "verifica o conteúdo" in p.locator("#tour-action").inner_text()
+        p.locator("#artwork-archive summary").click()
         p.locator("#field-motion-toggle").click()
         assert p.locator(".overview").get_attribute("src").endswith("#still")
         p.locator("#locale").select_option("en")

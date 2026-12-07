@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="552" viewBox="0 0 1140 552" role="img" aria-labelledby="title description">
+<title id="title">TendKeep: Find it. Follow it through.</title>
+<desc id="description">A lime field desk poster with a charger illustration and three handover examples. Open the live app to interact.</desc>
+<style>
+text{font-family:system-ui,sans-serif;fill:#211d36}.cover-object-b,.cover-object-c{display:none}
+.cover-route{animation:move 5s linear infinite}
+@keyframes move{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.cover-route{animation:none}}
+.label{font-size:15px;letter-spacing:1px;font-weight:800}.title{font-size:67px;letter-spacing:-4px;font-weight:820}
+.deck{font-size:22px;font-weight:620}.tile{font-size:18px;font-weight:760;fill:#fff9ed}.numero{font:700 14px monospace}
+</style>
+<rect width="1140" height="552" rx="18" fill="#201c31"/>
+<rect x="18" y="18" width="1104" height="413" rx="12" fill="#d7ee86"/>
+<text x="66" y="118" class="label">● TENDKEEP / SHIFT OPERATIONS</text>
+<text x="66" y="211" class="title">Find it.</text>
+<text x="66" y="286" class="title">Follow it through.</text>
+<text x="68" y="345" class="deck">Lost property, repairs and loans in one place.</text>
+<g transform="translate(670 79) scale(1.05)">
+<defs><pattern id="cover-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#22203a" opacity=".27"/></pattern></defs>
+<path d="M68 33h269v188H68z" fill="url(#cover-dots)"/>
+<path class="cover-route" d="M13 203h74l30-30h51l55-70h112l33-32" fill="none" stroke="#26233c" stroke-width="1.6" stroke-dasharray="4 6"/>
+<circle cx="21" cy="203" r="5" fill="#26233c"/><circle cx="367" cy="71" r="5" fill="#26233c"/>
+<g class="cover-object cover-object-a" transform="translate(107 36)">
+<path d="M45 27h130l31 31v114H45z" fill="#24213a" transform="translate(9 9)"/><path d="M45 27h130l31 31v114H45z" fill="#fdf9e8" stroke="#24213a" stroke-width="3"/><path d="M175 27v31h31" fill="none" stroke="#24213a" stroke-width="3"/>
+<path d="M94 96c-21 0-22 33 0 33h66c10 0 11 15 0 15h-31" fill="none" stroke="#24213a" stroke-width="5" stroke-linecap="round"/><rect x="95" y="78" width="52" height="43" rx="8" fill="#b9dd45" stroke="#24213a" stroke-width="3"/><path d="M147 88h13m-13 18h13" stroke="#24213a" stroke-width="3"/><path d="M58 48h38m-38 9h23" stroke="#807d92" stroke-width="2"/><circle cx="183" cy="146" r="9" fill="#24213a"/>
+</g>
+<g class="cover-object cover-object-b" transform="translate(107 36)">
+<path d="M39 43h156v126H39z" fill="#24213a" transform="translate(10 10)"/><path d="M39 43h156v126H39z" fill="#fff5e3" stroke="#24213a" stroke-width="3"/><path d="M55 61h24M55 70h15m105 80h10" stroke="#b37a61" stroke-width="2"/>
+<path d="M75 80h44v66H75zM121 80h42v66h-42z" fill="#ff8f53" stroke="#24213a" stroke-width="3"/><path d="M120 76v73m-7-60h14m-14 17h14m-14 17h14m-14 17h14" fill="none" stroke="#24213a" stroke-width="3"/><g fill="#24213a"><circle cx="88" cy="92" r="3"/><circle cx="88" cy="133" r="3"/><circle cx="150" cy="92" r="3"/><circle cx="150" cy="133" r="3"/></g>
+</g>
+<g class="cover-object cover-object-c" transform="translate(107 36)">
+<path d="M35 41h173v130H35z" fill="#24213a" transform="translate(10 10)"/><path d="M35 41h173v130H35z" fill="#fff8fa" stroke="#24213a" stroke-width="3"/><path d="M52 58h30m-30 9h21" stroke="#8c7cb7" stroke-width="2"/>
+<path d="M101 99V85q0-5 5-5h32q5 0 5 5v14" fill="none" stroke="#24213a" stroke-width="4"/><rect x="68" y="98" width="108" height="47" rx="8" fill="#bba7f0" stroke="#24213a" stroke-width="3"/><path d="M69 114h106m-83-6v15m60-15v15" fill="none" stroke="#24213a" stroke-width="3"/>
+</g>
+<g fill="#26233c" font-family="monospace" font-size="12" font-weight="bold"><text x="21" y="230">01</text><text x="176" y="234">02</text><text x="335" y="240">03</text></g>
+<path d="M40 232h121m39 0h121" stroke="#26233c" stroke-width="1.5" opacity=".45"/>
+</g>
+<g fill="#2c263e" stroke="#665a78">
+<rect x="18" y="450" width="357" height="83" rx="9"/>
+<rect x="391" y="450" width="357" height="83" rx="9"/>
+<rect x="765" y="450" width="357" height="83" rx="9"/>
+</g>
+<g><text x="38" y="497" class="numero" style="fill:#d7ee86">01</text><text x="78" y="498" class="tile">Lost property</text>
+<text x="411" y="497" class="numero" style="fill:#ff9c6a">02</text><text x="451" y="498" class="tile">Repairs</text>
+<text x="785" y="497" class="numero" style="fill:#d3bfff">03</text><text x="825" y="498" class="tile">Equipment loans</text></g>
+</svg>

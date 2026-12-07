@@ -1,5 +1,5 @@
 # TendKeep
-[![TendKeep field guide: three records, three next actions](tendkeep-overview.svg)](https://austugal.github.io/tendkeep/#tour)
+[![TendKeep field guide: three records, three next actions](tendkeep-overview-live.svg)](https://austugal.github.io/tendkeep/)
 
 [Explore the interactive handover →](https://austugal.github.io/tendkeep/#tour) · [How the artwork was made](design/README.md)
 

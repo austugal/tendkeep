@@ -250,6 +250,12 @@ SECTOR PLAYBOOK|CASOS DE USO|CASOS DE UTILIZAÇÃO
 From “who has it?” to “here’s what’s next.”|De «¿quién lo tiene?» a «esto es lo que toca hacer».|De «quem tem isto?» a «é isto que falta fazer».
 For desks still juggling a binder, spreadsheet and group chat. Illustrative workflows, not customer case studies.|Para equipos que aún usan archivadores, hojas de cálculo y chats. Son ejemplos de uso, no casos de clientes.|Para equipas que ainda usam dossiers, folhas de cálculo e conversas de grupo. São exemplos de utilização, não casos de clientes.
 TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.|Guía de TendKeep: un cargador, una bisagra y un kit de proyector, cada uno con un equipo y un siguiente paso.|Guia TendKeep: um carregador, uma dobradiça e um kit de projetor, cada um com uma equipa e um próximo passo.
+SHIFT OPERATIONS|OPERACIONES DE TURNO|OPERAÇÕES DO TURNO
+Find it.|Encuéntralo.|Encontra-o.
+Follow it through.|Haz el seguimiento.|Acompanha-o até ao fim.
+Lost property, repairs and loans in one place.|Objetos perdidos, reparaciones y préstamos en un solo lugar.|Objetos perdidos, reparações e empréstimos num só lugar.
+Open operations desk|Abrir mesa de operaciones|Abrir balcão de operações
+Original illustrated field guide|Guía práctica ilustrada original|Guia prático ilustrado original
 Pause artwork motion|Pausar la animación|Pausar a animação
 Try a handover example|Prueba un ejemplo de relevo|Experimenta um exemplo de passagem de turno
 Explore lost property|Explorar objetos perdidos|Explorar objetos perdidos

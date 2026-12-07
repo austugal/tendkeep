@@ -272,6 +272,7 @@ function tab(desk){
 }
 reducedMotion.addEventListener("change",()=>{if(reducedMotion.matches)viewMotion?.cancel()});
 $("desk-tab").onclick=()=>tab(true);$("sectors-tab").onclick=()=>tab(false);
+$("cover-desk").onclick=()=>{tab(true);$("desk-tab").focus({preventScroll:true});};
 window.addEventListener("storage",e=>{if(e.key===key||e.key===null){try{records=read();render();if($("detail").open)$("detail").close();if($("handover").open)$("handover").close();}catch{say("Local records may have changed; reload before adding new records.")}}});
 document.addEventListener("ns:locale",()=>{if($("detail").open)$("detail").close();if($("handover").open)$("handover").close();if($("restore-review").open)$("restore-review").close();if($("queue-report").open)$("queue-report").close();clearPhoto();syncForm();render();});
 setInterval(render,30000);syncForm();render();
@@ -300,6 +301,7 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
   const paused=motionToggle.getAttribute("aria-pressed")!=="true";
   motionToggle.setAttribute("aria-pressed",String(paused));
   cover.dataset.still=String(paused);
+  document.getElementById("live-cover").dataset.paused=String(paused);
   cover.src=cover.src.split("#")[0]+(paused?"#still":"");
   if(paused)cancelTourMotion();
  });
@@ -307,6 +309,7 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
  function cancelTourMotion(){storyMotion?.cancel();drawingMotion?.cancel()}
  function syncHero(){
   heroCases.forEach((b,i)=>b.setAttribute("aria-expanded",String(tour.open&&i===example)));
+  document.getElementById("live-cover").dataset.scene=String(example);
  }
  function show(direction=0, changedCase=false){
   view.dataset.case=String(example);

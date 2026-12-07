@@ -1,13 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; connect-src 'self' https://storage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#0b141f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>TendKeep · Shift operations</title><link rel="stylesheet" href="style.css"><script defer src="sectors.js"></script><script defer src="locale.js"></script><script defer src="reports.js"></script><script defer src="app.js"></script><script defer src="camera.js"></script><script defer src="catalog.js"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; connect-src 'self' https://storage.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#0b141f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>TendKeep · Shift operations</title><link rel="stylesheet" href="style.css?rev=field-desk"><script defer src="sectors.js"></script><script defer src="locale.js?rev=field-desk"></script><script defer src="reports.js"></script><script defer src="app.js?rev=field-desk"></script><script defer src="camera.js"></script><script defer src="catalog.js"></script></head>
 <body><main>
-<header class="brand"><div><span class="eyebrow">TENDKEEP / OPERATIONS LOG</span><h1>Found items. Open repairs. Borrowed gear. Taken care of.</h1><p>Find the customer’s charger. Follow up the open repair. Get the loan kit back. Give every item or issue a location, a responsible team, and a next step.</p></div><div class="brand-actions"><label class="locale-label">Language<select id="locale"><option value="en" translate="no">English</option><option value="es" translate="no">Español</option><option value="pt-PT" translate="no">Português (Portugal)</option></select></label><span class="local">● One shared browser · no cloud account</span><button id="samples">Try a sample handover</button><a id="open-team" href="./team/" hidden>Open shared queue</a></div></header>
-<img src="tendkeep-overview.svg" class="overview" width="1140" height="540" alt="TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.">
-<div class="hero-controls" role="group" aria-label="Try a handover example">
-<button type="button" class="hero-case" data-hero-case="0" aria-controls="tour" aria-expanded="false"><span class="hero-number" aria-hidden="true">01</span><span class="hero-case-name">Explore lost property</span><span class="hero-arrow" aria-hidden="true">↗</span></button>
-<button type="button" class="hero-case" data-hero-case="1" aria-controls="tour" aria-expanded="false"><span class="hero-number" aria-hidden="true">02</span><span class="hero-case-name">Explore repairs</span><span class="hero-arrow" aria-hidden="true">↗</span></button>
-<button type="button" class="hero-case" data-hero-case="2" aria-controls="tour" aria-expanded="false"><span class="hero-number" aria-hidden="true">03</span><span class="hero-case-name">Explore equipment loans</span><span class="hero-arrow" aria-hidden="true">↗</span></button>
+<header class="brand desk-masthead">
+<a class="desk-wordmark" href="./" aria-label="TendKeep"><span class="desk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M7 8h18M16 8v16m4-7 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong translate="no">TendKeep</strong></a>
+<div class="brand-actions"><label class="locale-label"><span class="hero-voice">Language</span><select id="locale"><option value="en" translate="no">English</option><option value="es" translate="no">Español</option><option value="pt-PT" translate="no">Português (Portugal)</option></select></label><a id="open-team" href="./team/" hidden>Open shared queue</a></div>
+</header>
+<section class="live-cover" id="live-cover" data-scene="0" aria-labelledby="cover-title">
+<div class="cover-poster">
+<button type="button" class="cover-pause" id="field-motion-toggle" aria-pressed="false"><span class="hero-voice">Pause artwork motion</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 4v8m4-8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+<div class="cover-copy"><span class="cover-kicker"><span aria-hidden="true">●</span> SHIFT OPERATIONS</span><h1 id="cover-title">Find it.<br>Follow it through.</h1><p>Lost property, repairs and loans in one place.</p></div>
+<svg class="cover-art" viewBox="0 0 380 280" aria-hidden="true" focusable="false">
+<defs><pattern id="cover-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#22203a" opacity=".27"/></pattern></defs>
+<path d="M68 33h269v188H68z" fill="url(#cover-dots)"/>
+<path class="cover-route" d="M13 203h74l30-30h51l55-70h112l33-32" fill="none" stroke="#26233c" stroke-width="1.6" stroke-dasharray="4 6"/>
+<circle cx="21" cy="203" r="5" fill="#26233c"/><circle cx="367" cy="71" r="5" fill="#26233c"/>
+<g class="cover-object cover-object-a" transform="translate(107 36)">
+<path d="M45 27h130l31 31v114H45z" fill="#24213a" transform="translate(9 9)"/><path d="M45 27h130l31 31v114H45z" fill="#fdf9e8" stroke="#24213a" stroke-width="3"/><path d="M175 27v31h31" fill="none" stroke="#24213a" stroke-width="3"/>
+<path d="M94 96c-21 0-22 33 0 33h66c10 0 11 15 0 15h-31" fill="none" stroke="#24213a" stroke-width="5" stroke-linecap="round"/><rect x="95" y="78" width="52" height="43" rx="8" fill="#b9dd45" stroke="#24213a" stroke-width="3"/><path d="M147 88h13m-13 18h13" stroke="#24213a" stroke-width="3"/><path d="M58 48h38m-38 9h23" stroke="#807d92" stroke-width="2"/><circle cx="183" cy="146" r="9" fill="#24213a"/>
+</g>
+<g class="cover-object cover-object-b" transform="translate(107 36)">
+<path d="M39 43h156v126H39z" fill="#24213a" transform="translate(10 10)"/><path d="M39 43h156v126H39z" fill="#fff5e3" stroke="#24213a" stroke-width="3"/><path d="M55 61h24M55 70h15m105 80h10" stroke="#b37a61" stroke-width="2"/>
+<path d="M75 80h44v66H75zM121 80h42v66h-42z" fill="#ff8f53" stroke="#24213a" stroke-width="3"/><path d="M120 76v73m-7-60h14m-14 17h14m-14 17h14m-14 17h14" fill="none" stroke="#24213a" stroke-width="3"/><g fill="#24213a"><circle cx="88" cy="92" r="3"/><circle cx="88" cy="133" r="3"/><circle cx="150" cy="92" r="3"/><circle cx="150" cy="133" r="3"/></g>
+</g>
+<g class="cover-object cover-object-c" transform="translate(107 36)">
+<path d="M35 41h173v130H35z" fill="#24213a" transform="translate(10 10)"/><path d="M35 41h173v130H35z" fill="#fff8fa" stroke="#24213a" stroke-width="3"/><path d="M52 58h30m-30 9h21" stroke="#8c7cb7" stroke-width="2"/>
+<path d="M101 99V85q0-5 5-5h32q5 0 5 5v14" fill="none" stroke="#24213a" stroke-width="4"/><rect x="68" y="98" width="108" height="47" rx="8" fill="#bba7f0" stroke="#24213a" stroke-width="3"/><path d="M69 114h106m-83-6v15m60-15v15" fill="none" stroke="#24213a" stroke-width="3"/>
+</g>
+<g fill="#26233c" font-family="monospace" font-size="12" font-weight="bold"><text x="21" y="230">01</text><text x="176" y="234">02</text><text x="335" y="240">03</text></g>
+<path d="M40 232h121m39 0h121" stroke="#26233c" stroke-width="1.5" opacity=".45"/>
+</svg>
 </div>
-<div class="field-motion"><button type="button" class="field-motion-toggle" id="field-motion-toggle" aria-pressed="false">Pause artwork motion</button></div>
+<div class="hero-controls" role="group" aria-label="Try a handover example">
+<button type="button" class="hero-case" data-hero-case="0" aria-controls="tour" aria-expanded="false"><span class="hero-voice">Explore lost property</span><span class="hero-number" aria-hidden="true">01</span><span class="hero-case-name" aria-hidden="true">Lost property</span><svg class="hero-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="hero-case" data-hero-case="1" aria-controls="tour" aria-expanded="false"><span class="hero-voice">Explore repairs</span><span class="hero-number" aria-hidden="true">02</span><span class="hero-case-name" aria-hidden="true">Repairs</span><svg class="hero-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="hero-case" data-hero-case="2" aria-controls="tour" aria-expanded="false"><span class="hero-voice">Explore equipment loans</span><span class="hero-number" aria-hidden="true">03</span><span class="hero-case-name" aria-hidden="true">Equipment loans</span><svg class="hero-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="cover-actions"><a id="cover-desk" href="#workspace-top">Open operations desk</a><button type="button" id="samples">Try a sample handover</button></div>
+</section>
 <details id="tour" class="field-tour">
 <summary>Explore the interactive handover</summary>
 <div class="field-inner">
@@ -34,7 +62,7 @@
 </div>
 <div class="field-controls"><button type="button" id="tour-prev" aria-controls="tour-view">Previous step</button><button type="button" id="tour-next" aria-controls="tour-view">Next step</button></div>
 </div></details>
-<nav aria-label="Workspace"><button id="desk-tab" aria-controls="desk" aria-pressed="true">Operations desk</button><button id="sectors-tab" aria-controls="sectors" aria-pressed="false">Where it fits</button></nav>
+<nav id="workspace-top" aria-label="Workspace"><button id="desk-tab" aria-controls="desk" aria-pressed="true">Operations desk</button><button id="sectors-tab" aria-controls="sectors" aria-pressed="false">Where it fits</button></nav>
 <section id="desk">
 <div class="quickstart" aria-label="How it works">
 <article><b aria-hidden="true">01</b><div><h2>Log it</h2><p>Choose an item, a repair or a loan. Say where it is.</p></div></article>
@@ -102,4 +130,7 @@
 <dialog id="restore-review"><h2>Review restore</h2><p id="restore-detail"></p><div class="actions"><button id="apply-restore" class="primary">Add new records</button><button id="cancel-restore">Cancel</button></div></dialog>
 <dialog id="detail"><div id="detail-content"></div></dialog><dialog id="handover"><h2>Review handover export</h2><p>This file contains active records, without photos or history. Check all text for personal information before sending it anywhere.</p><pre id="payload"></pre><div class="actions"><button id="download" class="primary">Download handover JSON</button><button id="close-handover">Cancel</button></div></dialog>
 <p id="status" role="status" class="toast"></p>
+<details id="artwork-archive" class="artwork-archive"><summary>Original illustrated field guide</summary>
+<img src="tendkeep-overview.svg" class="overview" width="1140" height="540" alt="TendKeep field guide: a charger, a door hinge and a projector kit, each with a team and a next step.">
+</details>
 <footer>Use one managed browser profile and back up the log. This is not a shared cloud system or an authoritative record. No customer names, room-linked identities, credentials, IDs or payment details. <a href="privacy.html">Privacy &amp; support</a> · <a href="https://github.com/austugal/tendkeep" translate="no">GitHub · MIT</a></footer></main></body></html>
